@@ -77,6 +77,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalConfiguration
@@ -808,12 +809,19 @@ private fun TimeAxis() {
     }
 }
 
-/** Fill / content color of a mode. */
+/**
+ * Fill / content color of a mode: red = full block, blue = timer, green = free – fixed (also with
+ * wallpaper colors), the same as in the browser extension (the Lares theme's error / tertiary /
+ * secondary containers), light and dark.
+ */
 @Composable
-internal fun modeColors(mode: WindowMode): Pair<Color, Color> = when (mode) {
-    WindowMode.BLOCK -> MaterialTheme.colorScheme.errorContainer to MaterialTheme.colorScheme.onErrorContainer
-    WindowMode.TIMER -> MaterialTheme.colorScheme.tertiaryContainer to MaterialTheme.colorScheme.onTertiaryContainer
-    WindowMode.FREE -> MaterialTheme.colorScheme.secondaryContainer to MaterialTheme.colorScheme.onSecondaryContainer
+internal fun modeColors(mode: WindowMode): Pair<Color, Color> {
+    val dark = MaterialTheme.colorScheme.background.luminance() < 0.5f
+    return when (mode) {
+        WindowMode.BLOCK -> if (dark) Color(0xFF93000A) to Color(0xFFFFDAD6) else Color(0xFFFFDAD6) to Color(0xFF410002)
+        WindowMode.TIMER -> if (dark) Color(0xFF004F56) to Color(0xFFABEEF6) else Color(0xFFABEEF6) to Color(0xFF001F23)
+        WindowMode.FREE -> if (dark) Color(0xFF434C1C) to Color(0xFFDFEBAA) else Color(0xFFDFEBAA) to Color(0xFF191E00)
+    }
 }
 
 /**
