@@ -46,6 +46,12 @@ only if a store forces divergence – currently none is planned.
 - `debug` – development (slow Compose, debuggable).
 - `localRelease` – same as `release` (R8, not debuggable) but signed with the local debug key, to
   judge real performance on a device. Never published.
+- `debug` and `localRelease` use the package `de.lares_app.dev` and the name "Lares Dev", so they
+  install **next to** the store version, which keeps working. Both are separate apps with their
+  own rules, code and permissions; while the real Lares guards the system settings, unlock it (or
+  start a pause) to switch on the dev version's Accessibility service. Testing the update from
+  the previous version (data migration) needs the same package: use an emulator, or a test phone
+  without the store version, with a local build of the previous tag.
 - `release` – unsigned unless `keystore.properties` exists (then signed with the Play upload key).
 
 ## Versioning

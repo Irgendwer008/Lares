@@ -1,14 +1,17 @@
-Lares helps you use social media less. You choose the apps and websites to block – always, or after a daily time limit. Adding restrictions is always possible; removing or loosening them needs a code that only a trusted person knows: your <b>guardian</b>, for example a friend or family member.
+Lares helps you use social media less. You choose the apps and websites to block – always, after a daily time limit, or by a weekly schedule. Changing the rules needs a code that only a trusted person knows: your <b>guardian</b>, for example a friend or family member.
 
 <b>Blocking</b>
-• Block apps and websites always or after a daily time limit, with a clear block screen.
+• Block apps and websites always, after a daily time limit or by a schedule, with a clear block screen.
+• Schedules: weekly time tables with windows per weekday – blocked, with a timer or free (e.g. blocked during school hours, 30 minutes in the evening, free on Saturday afternoon). Edited like a calendar and usable by any rule or group.
 • Website blocking reads the address bar of supported browsers (Chrome, Firefox, Brave, Edge, Samsung Internet, DuckDuckGo and others); other browsers are blocked while it's on. No VPN – your own VPN keeps working.
 • Groups: several apps and websites share one limit, e.g. the YouTube app, youtube.com and alternative clients.
 • Templates for popular social apps, including alternative clients.
-• A small countdown during the last minutes and optional warnings before a limit runs out.
+• A small countdown during the last minutes and optional warnings before something gets blocked.
+• Export, share and import your rules – also with the browser extension.
 
 <b>Guardian code</b>
 • The guardian sets a password or an authenticator app (TOTP), plus a one-time recovery code.
+• By default every change to the rules needs the code; optionally only loosening does.
 • A correct code unlocks Lares for 10 minutes to change anything or start a pause.
 • Repeated wrong codes lead to a growing waiting time.
 
@@ -28,4 +31,4 @@ Lares works entirely on your phone: no account, no analytics, no tracking, no ad
 <b>Browser extension</b>
 For computers there is also Lares Browser Edition, a separate browser extension that blocks websites in desktop browsers: https://github.com/Irgendwer008/Lares-BrowserEdition
 
-Lares is free software under the GNU GPL v3 or later. English, German and French.
+Lares is free software under the GNU GPL v3 or later. English, German and French; works on phones and tablets.

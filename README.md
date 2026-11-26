@@ -5,11 +5,11 @@
 <p align="center"><b>Blocks distracting apps and websites – loosening needs a guardian code.</b></p>
 
 Lares is a free and open-source Android app that helps you use social media less. You choose the
-apps and websites to block, always or after a daily time limit. Adding restrictions is always
-possible; removing or loosening them needs a code that only a trusted person – your **guardian**,
-e.g. a friend or family member – knows.
+apps and websites to block – always, after a daily time limit, or by a weekly schedule. Changing
+the rules needs a code that only a trusted person – your **guardian**, e.g. a friend or family
+member – knows.
 
-> **Status:** version 1.1.0 – available on Google Play.
+> **Status:** version 1.1.0 is available on Google Play; 1.2 (schedules) is in testing.
 
 Disclaimer: This app would not have been possible without the use of AI. While everything
 generated was checked over, there may still be bugs hidden in the code. If you find any, feel free
@@ -19,20 +19,27 @@ for your bug!
 ## Features
 - **Privacy first** – Lares only asks for the permissions your current settings need. It doesn't
   connect to the internet at all, except to send guardian notifications if you set them up.
-- **App and website blocking** – always blocked or with a daily time limit, with a full block
-  screen. Website blocking reads the address bar of supported browsers (Chrome, Firefox, Brave,
+- **App and website blocking** – always blocked, with a daily time limit or by a schedule, with a
+  full block screen. Website blocking reads the address bar of supported browsers (Chrome, Firefox, Brave,
   Edge, Samsung Internet, DuckDuckGo, …); other browsers are blocked while it's on. No VPN, so your
   own VPN keeps working.
+- **Schedules** – weekly time tables with windows per weekday: blocked, with a timer or free (e.g.
+  blocked during school hours, 30 minutes in the evening, free on Saturday afternoon). Edited in a
+  calendar-like week view and usable by any rule or group.
 - **Groups** – several apps and websites can share one limit (e.g. YouTube app + youtube.com +
   alternative clients). **Templates** for popular social apps, including alternative clients.
 - **Guardian code** – a password or an authenticator app (TOTP) set up by the guardian, plus a
-  one-time recovery code. A correct code unlocks for 10 minutes; pauses can be started from there.
+  one-time recovery code. By default every change to the rules needs it (optionally only
+  loosening). A correct code unlocks for 10 minutes; pauses can be started from there.
 - **Tamper protection** – prevent uninstalling (device administrator), guard Lares' own system
   settings pages, and notify the guardian about tampering (Telegram, ntfy, email, Matrix or a
   webhook): permissions turned off, protection gaps, clock changes, repeated wrong codes.
-- **Countdown and warnings** before a limit runs out; usage bars on the main screen.
+- **Countdown and warnings** before something gets blocked; usage bars and schedule states on the
+  main screen.
+- **Export, share and import** rules – also with the browser extension.
 - **Two blocking modes** – Accessibility service (recommended) or usage access + overlay.
-- English, German and French; Lares colors or your wallpaper colors (Material You).
+- English, German and French; Lares colors or your wallpaper colors (Material You); phones and
+  tablets (two-pane layouts in landscape).
 
 ## Changelog
 What changed in each version: [docs/changelog.md](docs/changelog.md).

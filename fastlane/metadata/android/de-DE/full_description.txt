@@ -1,14 +1,17 @@
-Lares hilft dir, weniger Zeit mit Social Media zu verbringen. Du wählst die Apps und Websites, die gesperrt werden – immer oder nach einem Tageslimit. Einschränkungen hinzufügen geht jederzeit; sie zu entfernen oder zu lockern erfordert einen Code, den nur eine Vertrauensperson kennt: dein <b>Guardian</b>, zum Beispiel ein Freund oder ein Familienmitglied.
+Lares hilft dir, weniger Zeit mit Social Media zu verbringen. Du wählst die Apps und Websites, die gesperrt werden – immer, nach einem Tageslimit oder nach einem Wochenplan. Die Regeln zu ändern erfordert einen Code, den nur eine Vertrauensperson kennt: dein <b>Guardian</b>, zum Beispiel ein Freund oder ein Familienmitglied.
 
 <b>Sperren</b>
-• Apps und Websites immer oder nach einem Tageslimit sperren, mit einem klaren Sperrbildschirm.
+• Apps und Websites immer, nach einem Tageslimit oder nach Zeitplan sperren, mit einem klaren Sperrbildschirm.
+• Zeitpläne: Wochenpläne mit Zeitfenstern pro Wochentag – gesperrt, mit Timer oder frei (z. B. während der Schulzeit gesperrt, abends 30 Minuten, Samstagnachmittag frei). Bearbeitet wie ein Kalender und für beliebige Regeln und Gruppen nutzbar.
 • Das Sperren von Websites liest die Adressleiste unterstützter Browser (Chrome, Firefox, Brave, Edge, Samsung Internet, DuckDuckGo und weitere); andere Browser werden gesperrt, solange es eingeschaltet ist. Kein VPN – dein eigenes VPN funktioniert weiter.
 • Gruppen: Mehrere Apps und Websites teilen sich ein Limit, z. B. die YouTube-App, youtube.com und alternative Clients.
 • Vorlagen für beliebte Social-Media-Apps, inklusive alternativer Clients.
-• Ein kleiner Countdown in den letzten Minuten und optionale Warnungen, bevor ein Limit abläuft.
+• Ein kleiner Countdown in den letzten Minuten und optionale Warnungen, bevor etwas gesperrt wird.
+• Regeln exportieren, teilen und importieren – auch mit der Browser-Erweiterung.
 
 <b>Guardian-Code</b>
 • Der Guardian legt ein Passwort oder eine Authenticator-App (TOTP) fest, dazu einen einmaligen Wiederherstellungscode.
+• Standardmäßig erfordert jede Änderung an den Regeln den Code; auf Wunsch nur das Lockern.
 • Ein richtiger Code entsperrt Lares für 10 Minuten, um alles zu ändern oder eine Pause zu starten.
 • Wiederholt falsche Codes führen zu einer wachsenden Wartezeit.
 
@@ -28,4 +31,4 @@ Lares arbeitet vollständig auf deinem Handy: kein Konto, keine Analyse, kein Tr
 <b>Browser-Erweiterung</b>
 Für Computer gibt es außerdem Lares Browser Edition, eine eigene Browser-Erweiterung, die Websites in Desktop-Browsern sperrt: https://github.com/Irgendwer008/Lares-BrowserEdition
 
-Lares ist freie Software unter der GNU GPL v3 oder neuer. Deutsch, Englisch und Französisch.
+Lares ist freie Software unter der GNU GPL v3 oder neuer. Deutsch, Englisch und Französisch; für Smartphones und Tablets.

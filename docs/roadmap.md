@@ -102,9 +102,9 @@ Where Lares stands and what comes next. Finished work is described in more detai
 - **Android 13+ "active apps" panel** (quick settings) can stop Usage access mode: detect it
   faster than the gap check, and point users to Accessibility mode.
 - **Device-admin policy** check (Google Play).
-- **At release:** store descriptions (EN / DE / FR) and the root `README.md` still say "adding
-  restrictions is always possible" and don't mention schedules – update them together with the
-  release (also the README status line).
+- **At release:** store descriptions (EN / DE / FR) and the root `README.md` are already updated
+  for 1.2 – paste the descriptions into the Play Console with the release, and change the README
+  status line to "version 1.2.0 – available on Google Play".
 - **Room migration test** (1 → 2 with data) – no instrumented tests yet; at least install 1.1,
   add rules / groups, then update to 1.2 on a device.
 

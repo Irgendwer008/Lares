@@ -1,14 +1,17 @@
-Lares t’aide à passer moins de temps sur les réseaux sociaux. Tu choisis les applis et les sites web à bloquer – toujours, ou après une limite de temps quotidienne. Tu peux toujours ajouter des restrictions ; pour les supprimer ou les assouplir, il faut un code que seule une personne de confiance connaît : ton <b>gardien</b>, par exemple un ami ou un membre de ta famille.
+Lares t’aide à passer moins de temps sur les réseaux sociaux. Tu choisis les applis et les sites web à bloquer – toujours, après une limite de temps quotidienne ou selon un planning hebdomadaire. Pour modifier les règles, il faut un code que seule une personne de confiance connaît : ton <b>gardien</b>, par exemple un ami ou un membre de ta famille.
 
 <b>Blocage</b>
-• Bloque des applis et des sites toujours ou après une limite quotidienne, avec un écran de blocage clair.
+• Bloque des applis et des sites toujours, après une limite quotidienne ou selon un planning, avec un écran de blocage clair.
+• Plannings : emplois du temps hebdomadaires avec des plages par jour – bloquées, avec minuterie ou libres (p. ex. bloqué pendant les cours, 30 minutes le soir, libre le samedi après-midi). Modifiés comme un agenda et utilisables pour n’importe quelle règle ou groupe.
 • Le blocage des sites lit la barre d’adresse des navigateurs pris en charge (Chrome, Firefox, Brave, Edge, Samsung Internet, DuckDuckGo et d’autres) ; les autres navigateurs sont bloqués tant qu’il est activé. Pas de VPN – ton propre VPN continue de fonctionner.
 • Groupes : plusieurs applis et sites partagent une même limite, p. ex. l’appli YouTube, youtube.com et les clients alternatifs.
 • Modèles pour les réseaux sociaux populaires, clients alternatifs compris.
-• Un petit compte à rebours pendant les dernières minutes et des avertissements facultatifs avant la fin d’une limite.
+• Un petit compte à rebours pendant les dernières minutes et des avertissements facultatifs avant un blocage.
+• Exporte, partage et importe tes règles – aussi avec l’extension de navigateur.
 
 <b>Code du gardien</b>
 • Le gardien définit un mot de passe ou une appli d’authentification (TOTP), ainsi qu’un code de récupération à usage unique.
+• Par défaut, toute modification des règles exige le code ; en option, seul l’assouplissement.
 • Un code correct déverrouille Lares pendant 10 minutes pour tout modifier ou démarrer une pause.
 • Des codes incorrects répétés entraînent un temps d’attente croissant.
 
@@ -28,4 +31,4 @@ Lares fonctionne entièrement sur ton téléphone : pas de compte, pas d’anal
 <b>Extension de navigateur</b>
 Pour les ordinateurs, il existe aussi Lares Browser Edition, une extension de navigateur distincte qui bloque les sites web dans les navigateurs de bureau : https://github.com/Irgendwer008/Lares-BrowserEdition
 
-Lares est un logiciel libre sous licence GNU GPL v3 ou ultérieure. Français, anglais et allemand.
+Lares est un logiciel libre sous licence GNU GPL v3 ou ultérieure. Français, anglais et allemand ; pour smartphones et tablettes.
