@@ -116,6 +116,15 @@ fun LaresTheme(
     MaterialTheme(colorScheme = colors, content = content)
 }
 
+/**
+ * [content] always in the Lares colors – also when the app uses the wallpaper colors (e.g. the
+ * main screen's info boxes, so warnings keep their familiar look).
+ */
+@Composable
+fun LaresColors(dark: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
+    MaterialTheme(colorScheme = if (dark) DarkColors else LightColors, typography = MaterialTheme.typography, shapes = MaterialTheme.shapes, content = content)
+}
+
 /** Color scheme of [theme] (for the previews on the setup screen). */
 @Composable
 fun previewColorScheme(theme: AppTheme, dark: Boolean = isSystemInDarkTheme()): ColorScheme {

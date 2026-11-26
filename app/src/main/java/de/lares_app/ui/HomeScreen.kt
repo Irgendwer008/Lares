@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.key
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.selection.toggleable
@@ -95,6 +96,7 @@ import de.lares_app.core.policy.RuleType
 import de.lares_app.core.data.SetupIssue
 import de.lares_app.core.policy.RuleGroup
 import de.lares_app.core.policy.WindowMode
+import de.lares_app.ui.theme.LaresColors
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.ZoneId
@@ -233,23 +235,33 @@ private fun HomeContentScreen(
                 item { EmptyState() }
             }
             if (content.groups.isNotEmpty()) item { SectionHeader(stringResource(R.string.home_groups)) }
-            // Very wide screens: the group cards in two columns (each one expands on its own).
-            items(content.groups.chunked(groupColumns), key = { row -> "g" + row.first().group.id }) { row ->
-                // Cards in a row always have the same height (no gaps next to a shorter one).
-                Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    for (item in row) {
-                        GroupCard(
-                            item = item,
-                            websiteBlocking = content.websiteBlocking,
-                            onToggle = { vm.setGroupEnabled(item.group.id, it) },
-                            onEdit = { editingGroupId = item.group.id },
-                            onAddMember = { onAddRule(item.group.id) },
-                            onMemberClick = { selectedId = it.rule.id },
-                            modifier = Modifier.weight(1f).fillMaxHeight(),
-                        )
+            val groupCard: @Composable (GroupItem) -> Unit = { item ->
+                GroupCard(
+                    item = item,
+                    websiteBlocking = content.websiteBlocking,
+                    onToggle = { vm.setGroupEnabled(item.group.id, it) },
+                    onEdit = { editingGroupId = item.group.id },
+                    onAddMember = { onAddRule(item.group.id) },
+                    onMemberClick = { selectedId = it.rule.id },
+                )
+            }
+            if (groupColumns > 1) {
+                // Very wide screens: the group cards in columns that stack downward on their own
+                // (in reading order: 1st left, 2nd right, …) – expanding a card only moves the
+                // cards below it in the same column, along with its expand animation.
+                item(key = "groups") {
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        repeat(groupColumns) { column ->
+                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                content.groups.filterIndexed { i, _ -> i % groupColumns == column }.forEach { item ->
+                                    key(item.group.id) { groupCard(item) }
+                                }
+                            }
+                        }
                     }
-                    repeat(groupColumns - row.size) { Spacer(Modifier.weight(1f)) }
                 }
+            } else {
+                items(content.groups, key = { "g" + it.group.id }) { item -> groupCard(item) }
             }
             if (content.standalone.isNotEmpty()) item { SectionHeader(stringResource(R.string.home_single_rules)) }
             // One compact card for all single rules, styled like the group cards.
@@ -275,7 +287,7 @@ private fun HomeContentScreen(
                         contentPadding = PaddingValues(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 16.dp),
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
-                        items(tiles.size) { i -> InfoTiles(listOf(tiles[i]), fixedColumns = 1) }
+                        items(tiles.size) { i -> LaresColors { InfoTiles(listOf(tiles[i]), fixedColumns = 1) } }
                     }
                     LazyColumn(
                         modifier = Modifier.weight(1f).fillMaxHeight(),
@@ -290,7 +302,8 @@ private fun HomeContentScreen(
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     // One below the other on phones, side by side from 600 dp.
-                    item(key = "info-tiles") { InfoTiles(tiles) }
+                    // The info boxes keep the Lares colors, also with wallpaper colors.
+                    item(key = "info-tiles") { LaresColors { InfoTiles(tiles) } }
                     rules(1)
                 }
             }

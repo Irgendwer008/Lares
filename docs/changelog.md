@@ -46,6 +46,7 @@ user-visible change, and paste a version's section into its GitHub release when 
   the guardian code.
 - **Progress circles** at the bottom show where you are; the tour splits into numbered circles.
 - New last page **"All set"**, with a pointer to the browser extension.
+- A **copy button** next to the authenticator key (for adding it to an authenticator app by hand).
 
 ### Browser extension
 - Link to **[Lares Browser Edition](https://github.com/Irgendwer008/Lares-BrowserEdition)**, the
@@ -57,6 +58,10 @@ user-visible change, and paste a version's section into its GitHub release when 
 - Schedule editor: name and "outside the windows" next to the full-height calendar.
 - Templates and apps in the add screen as a grid.
 - Settings, lists, info screens, setup and the block screen keep a readable width.
+
+### Look
+- The info boxes on the main screen (setup issues, website-blocking hint, status) keep the Lares
+  colors, also when the app uses the wallpaper colors.
 
 ### Fixes
 - The **daily reset** now always happens at the set time. Before, it could come hours late on days
