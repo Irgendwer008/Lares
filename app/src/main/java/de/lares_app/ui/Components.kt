@@ -21,6 +21,7 @@ import androidx.compose.material3.OutlinedCard
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.fromHtml
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.AlertDialog
@@ -92,6 +93,7 @@ import kotlin.math.ceil
 import kotlin.math.sin
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlin.time.Duration.Companion.milliseconds
 
 /**
  * App name followed by the package ID in parentheses, smaller and muted, e.g.
@@ -345,7 +347,7 @@ fun rememberCountdown(untilElapsedMillis: Long): Long {
             value = left.coerceAtLeast(0)
             if (left <= 0) break
             // The countdown shows rounded-up seconds, so wake up right after the next second boundary.
-            delay((left - 1) % 1000 + 1)
+            delay(((left - 1) % 1000 + 1).milliseconds)
         }
     }
     return remaining
@@ -500,4 +502,11 @@ fun Modifier.readableWidth(max: Dp = READABLE_WIDTH): Modifier =
 
 /** Side padding that centers a lazy list of at most [max] width in [available] width. */
 fun readableSidePadding(available: Dp, max: Dp = READABLE_WIDTH, min: Dp = 0.dp): Dp = maxOf((available - max) / 2, min)
+
+/**
+ * A string resource with simple HTML (e.g. `&lt;b>…&lt;/b>` for bold – written escaped in
+ * strings.xml, since `stringResource` drops Android's own span tags).
+ */
+@Composable
+fun htmlStringResource(id: Int): AnnotatedString = AnnotatedString.fromHtml(stringResource(id))
 

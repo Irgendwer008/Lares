@@ -21,3 +21,10 @@ Languages: English (default, `values/`), German (`values-de/`) and French (`valu
   (`ui/AppLanguages.kt`, used by the language setting and the notification channel language).
 - The app bundle is not split by language, so every install contains all languages.
 - Lint: enable `MissingTranslation` as error.
+
+## Bold text in strings
+- Write bold as escaped HTML in `strings.xml`: `&lt;b>only now&lt;/b>` (Android's own `<b>` is
+  dropped by Compose's `stringResource`), and show the string with `htmlStringResource(R.string.…)`
+  (`ui/Components.kt`, `AnnotatedString.fromHtml`).
+- Keep the same parts bold in every language; use it sparingly (key words in the tour, the
+  recovery-code warnings).

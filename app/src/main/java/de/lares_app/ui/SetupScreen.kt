@@ -337,7 +337,6 @@ private fun ChooseBlockingMode(
         stringResource(R.string.blocking_mode_usage_stats_desc),
         selected = current == BlockingMode.USAGE_STATS,
     ) { onChoose(BlockingMode.USAGE_STATS) }
-    Text(stringResource(R.string.blocking_mode_hint), style = MaterialTheme.typography.bodySmall)
     // The protections right here, so the guardian doesn't miss them (all free during setup).
     Text(stringResource(R.string.settings_group_protection), style = MaterialTheme.typography.titleMedium)
     val websiteAvailable = current != BlockingMode.USAGE_STATS
@@ -497,7 +496,7 @@ private fun RecoveryStep(code: String, busy: Boolean, onFinish: () -> Unit) {
     }
 
     Title(stringResource(R.string.setup_recovery_title))
-    Text(stringResource(R.string.setup_recovery_body))
+    Text(htmlStringResource(R.string.setup_recovery_body))
     SelectionContainer {
         Text(code, style = MaterialTheme.typography.headlineSmall, fontFamily = FontFamily.Monospace)
     }
@@ -515,10 +514,11 @@ private fun RecoveryStep(code: String, busy: Boolean, onFinish: () -> Unit) {
         ) { Text(stringResource(R.string.setup_recovery_share)) }
     }
     status?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary) }
-    Text(stringResource(R.string.setup_recovery_export_warning), style = MaterialTheme.typography.bodySmall)
+    Text(htmlStringResource(R.string.setup_recovery_export_warning), style = MaterialTheme.typography.bodySmall)
     Row(
         Modifier.fillMaxWidth().toggleable(value = stored, role = Role.Checkbox, onValueChange = { stored = it }),
         verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Checkbox(checked = stored, onCheckedChange = null)
         Text(stringResource(R.string.setup_recovery_confirm))

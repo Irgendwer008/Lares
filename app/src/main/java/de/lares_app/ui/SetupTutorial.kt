@@ -61,14 +61,14 @@ internal fun TutorialPage(page: Int, onBack: () -> Unit, onSkip: () -> Unit, onN
     when (page) {
         0 -> {
             TutorialHeader(R.drawable.ic_apps, R.string.tutorial_rules_title)
-            Text(stringResource(R.string.tutorial_rules_body))
+            Text(htmlStringResource(R.string.tutorial_rules_body))
             TutorialPoint(R.drawable.ic_add, R.string.tutorial_rules_add)
             TutorialPoint(R.drawable.ic_apps, R.string.tutorial_rules_templates)
             TutorialPoint(R.drawable.ic_public, R.string.tutorial_rules_groups)
         }
         1 -> {
             TutorialHeader(R.drawable.ic_timer, R.string.tutorial_modes_title)
-            Text(stringResource(R.string.tutorial_modes_body))
+            Text(htmlStringResource(R.string.tutorial_modes_body))
             ModeCard(R.drawable.ic_lock, R.string.rule_always_blocked, R.string.tutorial_modes_always)
             ModeCard(R.drawable.ic_timer, R.string.limit_daily, R.string.tutorial_modes_daily)
             ModeCard(R.drawable.ic_calendar, R.string.limit_schedule, R.string.tutorial_modes_schedule)
@@ -110,7 +110,7 @@ private fun TutorialHeader(icon: Int, title: Int) {
 private fun TutorialPoint(icon: Int, text: Int) {
     Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.Top) {
         Icon(painterResource(icon), contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
-        Text(stringResource(text), style = MaterialTheme.typography.bodyMedium)
+        Text(htmlStringResource(text), style = MaterialTheme.typography.bodyMedium)
     }
 }
 
@@ -223,7 +223,6 @@ internal fun BrowserExtensionCard() {
                 Text(stringResource(R.string.browser_ext_title), style = MaterialTheme.typography.titleMedium)
             }
             Text(stringResource(R.string.browser_ext_body), style = MaterialTheme.typography.bodyMedium)
-            Text(stringResource(R.string.browser_ext_note), style = MaterialTheme.typography.bodySmall)
             OutlinedButton(onClick = { runCatching { uriHandler.openUri(BROWSER_EXTENSION_URL) } }) {
                 Text(stringResource(R.string.browser_ext_open))
             }
