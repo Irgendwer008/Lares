@@ -235,7 +235,8 @@ private fun HomeContentScreen(
             if (content.groups.isNotEmpty()) item { SectionHeader(stringResource(R.string.home_groups)) }
             // Very wide screens: the group cards in two columns (each one expands on its own).
             items(content.groups.chunked(groupColumns), key = { row -> "g" + row.first().group.id }) { row ->
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Top) {
+                // Cards in a row always have the same height (no gaps next to a shorter one).
+                Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     for (item in row) {
                         GroupCard(
                             item = item,
@@ -244,7 +245,7 @@ private fun HomeContentScreen(
                             onEdit = { editingGroupId = item.group.id },
                             onAddMember = { onAddRule(item.group.id) },
                             onMemberClick = { selectedId = it.rule.id },
-                            modifier = Modifier.weight(1f),
+                            modifier = Modifier.weight(1f).fillMaxHeight(),
                         )
                     }
                     repeat(groupColumns - row.size) { Spacer(Modifier.weight(1f)) }

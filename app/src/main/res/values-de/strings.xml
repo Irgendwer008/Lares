@@ -121,6 +121,8 @@
     <string name="setup_totp_body">Öffne deine Authenticator-App, füge ein neues Konto hinzu und scanne diesen Code. Gib dann den 6-stelligen Code ein, den die App anzeigt.</string>
     <string name="setup_totp_qr_description">QR-Code für die Authenticator-App</string>
     <string name="setup_totp_manual">Oder gib diesen Schlüssel manuell ein:</string>
+    <string name="setup_totp_copy">Schlüssel kopieren</string>
+    <string name="setup_totp_copied">Schlüssel kopiert. Ersetze oder lösche die Zwischenablage, nachdem du ihn in der Authenticator-App hinzugefügt hast.</string>
     <string name="setup_totp_code_label">6-stelliger Code</string>
     <string name="setup_totp_wrong">Der Code passt nicht. Prüfe, ob auf beiden Handys die richtige Uhrzeit eingestellt ist, und gib den aktuellen Code ein.</string>
     <string name="setup_totp_confirm">Bestätigen</string>

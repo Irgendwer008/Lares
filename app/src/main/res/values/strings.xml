@@ -125,6 +125,8 @@
     <string name="setup_totp_body">Open your authenticator app, add a new account and scan this code. Then enter the 6-digit code the app shows.</string>
     <string name="setup_totp_qr_description">QR code for the authenticator app</string>
     <string name="setup_totp_manual">Or enter this key manually:</string>
+    <string name="setup_totp_copy">Copy key</string>
+    <string name="setup_totp_copied">Key copied. After adding it to the authenticator app, replace or clear the clipboard.</string>
     <string name="setup_totp_code_label">6-digit code</string>
     <string name="setup_totp_wrong">That code doesn’t match. Check that the time is correct on both phones and enter the current code.</string>
     <string name="setup_totp_confirm">Confirm</string>

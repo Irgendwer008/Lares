@@ -127,6 +127,8 @@
     <string name="setup_totp_body">Ouvre ton appli d’authentification, ajoute un nouveau compte et scanne ce code. Saisis ensuite le code à 6 chiffres affiché par l’appli.</string>
     <string name="setup_totp_qr_description">Code QR pour l’appli d’authentification</string>
     <string name="setup_totp_manual">Ou saisis cette clé à la main :</string>
+    <string name="setup_totp_copy">Copier la clé</string>
+    <string name="setup_totp_copied">Clé copiée. Après l’avoir ajoutée dans l’appli d’authentification, remplace ou efface le presse-papiers.</string>
     <string name="setup_totp_code_label">Code à 6 chiffres</string>
     <string name="setup_totp_wrong">Ce code ne correspond pas. Vérifie que l’heure est correcte sur les deux téléphones et saisis le code actuel.</string>
     <string name="setup_totp_confirm">Confirmer</string>

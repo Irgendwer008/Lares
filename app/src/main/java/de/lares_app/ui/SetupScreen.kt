@@ -6,6 +6,8 @@
 package de.lares_app.ui
 
 import android.app.Activity
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.activity.result.contract.ActivityResultContracts
@@ -449,7 +451,9 @@ fun PasswordField(value: String, onChange: (String) -> Unit, label: String, modi
 
 @Composable
 private fun ColumnScope.TotpStep(step: SetupStep.Totp, busy: Boolean, onConfirm: (String) -> Unit, onBack: () -> Unit) {
+    val context = LocalContext.current
     var code by remember { mutableStateOf("") }
+    var copied by remember { mutableStateOf(false) }
     Title(stringResource(R.string.setup_totp_title))
     Text(stringResource(R.string.setup_totp_body))
     QrCode(
@@ -458,9 +462,20 @@ private fun ColumnScope.TotpStep(step: SetupStep.Totp, busy: Boolean, onConfirm:
         modifier = Modifier.align(Alignment.CenterHorizontally),
     )
     Text(stringResource(R.string.setup_totp_manual), style = MaterialTheme.typography.bodySmall)
-    SelectionContainer {
-        Text(step.setup.secretBase32.chunked(4).joinToString(" "), fontFamily = FontFamily.Monospace)
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        SelectionContainer(Modifier.weight(1f)) {
+            Text(step.setup.secretBase32.chunked(4).joinToString(" "), fontFamily = FontFamily.Monospace)
+        }
+        // Without spaces (authenticator apps accept that); marked as sensitive in the clipboard.
+        val label = stringResource(R.string.setup_totp_copy)
+        IconButton(onClick = {
+            RecoveryExport.copyToClipboard(context, label, step.setup.secretBase32)
+            copied = true
+        }) {
+            Icon(painterResource(R.drawable.ic_copy), contentDescription = label)
+        }
     }
+    if (copied) Text(stringResource(R.string.setup_totp_copied), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
     OutlinedTextField(
         value = code,
         onValueChange = { v -> code = v.filter { it.isDigit() }.take(6) },
