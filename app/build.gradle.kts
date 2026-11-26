@@ -80,6 +80,12 @@ android {
     }
 
     buildTypes {
+        // Test builds install next to the store version (own package and name "Lares Dev"), so
+        // the real Lares keeps working while a development version is tried out.
+        debug {
+            applicationIdSuffix = ".dev"
+            versionNameSuffix = "-dev"
+        }
         release {
             signingConfig = signingConfigs.findByName("upload")
             optimization {
@@ -95,6 +101,8 @@ android {
             initWith(getByName("release"))
             signingConfig = signingConfigs.getByName("debug")
             matchingFallbacks += "release"
+            applicationIdSuffix = ".dev"
+            versionNameSuffix = "-dev"
         }
     }
     compileOptions {

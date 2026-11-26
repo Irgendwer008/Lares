@@ -75,7 +75,7 @@
             android:exported="false"
             android:launchMode="singleTask"
             android:noHistory="true"
-            android:taskAffinity="de.lares_app.block" />
+            android:taskAffinity="${applicationId}.block" />
 
         <!-- Foreground app / website detection (Accessibility blocking mode, website blocking, settings guard). -->
         <service

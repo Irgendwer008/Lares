@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Test builds (package de.lares_app.dev) install next to the store version: a different name
+     tells them apart on the launcher, in the accessibility settings and in notifications. -->
+<resources>
+    <string name="app_name" translatable="false">Lares Dev</string>
+</resources>
