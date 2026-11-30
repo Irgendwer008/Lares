@@ -9,6 +9,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -200,7 +202,8 @@ private fun Legend(mode: WindowMode, label: Int) {
 
 // ---- End of the setup / browser extension --------------------------------------------------------
 
-/** The browser extension (separate project, desktop browsers). */
+/** The browser extension (separate project, desktop browsers): store page and source code. */
+const val BROWSER_EXTENSION_STORE_URL = "https://addons.mozilla.org/firefox/addon/lares/"
 const val BROWSER_EXTENSION_URL = "https://github.com/Irgendwer008/Lares-BrowserEdition"
 
 /** Last page of the first setup: ready, what's next, and the browser extension. */
@@ -212,7 +215,8 @@ internal fun DoneStep(busy: Boolean, onClose: () -> Unit) {
     Button(onClick = onClose, enabled = !busy, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.setup_done_start)) }
 }
 
-/** What the browser extension is, with a button to its project page. */
+/** What the browser extension is, with buttons to its store page (Firefox add-ons) and its source code. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun BrowserExtensionCard() {
     val uriHandler = LocalUriHandler.current
@@ -223,8 +227,13 @@ internal fun BrowserExtensionCard() {
                 Text(stringResource(R.string.browser_ext_title), style = MaterialTheme.typography.titleMedium)
             }
             Text(stringResource(R.string.browser_ext_body), style = MaterialTheme.typography.bodyMedium)
-            OutlinedButton(onClick = { runCatching { uriHandler.openUri(BROWSER_EXTENSION_URL) } }) {
-                Text(stringResource(R.string.browser_ext_open))
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(onClick = { runCatching { uriHandler.openUri(BROWSER_EXTENSION_STORE_URL) } }) {
+                    Text(stringResource(R.string.browser_ext_firefox))
+                }
+                OutlinedButton(onClick = { runCatching { uriHandler.openUri(BROWSER_EXTENSION_URL) } }) {
+                    Text(stringResource(R.string.browser_ext_open))
+                }
             }
         }
     }

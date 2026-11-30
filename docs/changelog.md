@@ -6,7 +6,7 @@ only the most important changes and link here
 (<https://irgendwer008.github.io/Lares/changelog.html>); this file is the complete version. Keep it up to date with every
 user-visible change, and paste a version's section into its GitHub release when tagging.
 
-## 1.2.0 – in progress
+## 1.2.0 – 2026-11-30
 
 ### Schedules (new)
 - Rules and groups now have three modes: **Always blocked**, **Daily limit** or **Schedule**. A
@@ -49,8 +49,9 @@ user-visible change, and paste a version's section into its GitHub release when 
 - A **copy button** next to the authenticator key (for adding it to an authenticator app by hand).
 
 ### Browser extension
-- Link to **[Lares Browser Edition](https://github.com/Irgendwer008/Lares-BrowserEdition)**, the
-  browser extension for computers: on the last setup page and in Settings → Info.
+- Link to **Lares Browser Edition**, the browser extension for computers – [Firefox add-on](https://addons.mozilla.org/firefox/addon/lares/)
+  and [source code](https://github.com/Irgendwer008/Lares-BrowserEdition): on the last setup page
+  and in Settings → Info.
 
 ### Tablets and landscape
 - Main screen: the info boxes stack in a left column, the rules fill the rest; group cards in two

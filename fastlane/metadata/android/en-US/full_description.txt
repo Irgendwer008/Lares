@@ -29,6 +29,6 @@ Lares works entirely on your phone: no account, no analytics, no tracking, no ad
 • Device administrator (optional): only to prevent uninstalling Lares.
 
 <b>Browser extension</b>
-For computers there is also Lares Browser Edition, a separate browser extension that blocks websites in desktop browsers: https://github.com/Irgendwer008/Lares-BrowserEdition
+For computers there is also Lares Browser Edition, a separate browser extension that blocks websites in desktop browsers. Firefox: https://addons.mozilla.org/firefox/addon/lares/
 
 Lares is free software under the GNU GPL v3 or later. English, German and French; works on phones and tablets.

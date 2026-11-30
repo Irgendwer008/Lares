@@ -9,7 +9,7 @@ apps and websites to block – always, after a daily time limit, or by a weekly 
 the rules needs a code that only a trusted person – your **guardian**, e.g. a friend or family
 member – knows.
 
-> **Status:** version 1.1.0 is available on Google Play; 1.2 (schedules) is in testing.
+> **Status:** version 1.2.0 – available on Google Play.
 
 Disclaimer: This app would not have been possible without the use of AI. While everything
 generated was checked over, there may still be bugs hidden in the code. If you find any, feel free
@@ -45,9 +45,10 @@ for your bug!
 What changed in each version: [docs/changelog.md](docs/changelog.md).
 
 ## Browser extension
-For computers there is also **[Lares Browser Edition](https://github.com/Irgendwer008/Lares-BrowserEdition)**,
-a browser extension that blocks websites in desktop browsers. It is a separate project with its own
-setup and may lag a little behind the newest app version.
+For computers there is also **Lares Browser Edition**, a browser extension that blocks websites in
+desktop browsers: **[Firefox add-on](https://addons.mozilla.org/firefox/addon/lares/)** ·
+[source code](https://github.com/Irgendwer008/Lares-BrowserEdition). It is a separate project with
+its own setup and may lag a little behind the newest app version.
 
 ## Privacy
 Lares works entirely on your phone: no account, no analytics, no tracking, no ads. It only asks for

@@ -7,7 +7,7 @@ Where Lares stands and what comes next. Finished work is described in more detai
 |---|---|---|
 | [1.0.0](#version-100--first-release-released) | First release: app and website blocking, guardian code, protection | Released on Google Play (2026-11-15) |
 | [1.1](#version-11--blocking-gaps-sharing-french-released) | Blocking gaps, multiple countdowns, sharing, French | Released on Google Play |
-| [1.2](#version-12--schedules-in-progress) | Schedules (time windows per weekday), code for every rule change | In progress |
+| [1.2](#version-12--schedules-released) | Schedules (time windows per weekday), code for every rule change | Released on Google Play |
 | [1.3](#version-13--stats--pause-code-planned) | Stats on the main screen, pause code | Planned |
 | [1.4](#version-14--sync--linux-companion-planned) | Sync between devices, Linux companion | Planned |
 | [Later](#later--ideas) | Ideas | To be decided |
@@ -68,7 +68,7 @@ Where Lares stands and what comes next. Finished work is described in more detai
   known limit in [Blocking](blocking.md).
 - Block screen over only one half of a split screen – not possible reliably.
 
-## Version 1.2 – schedules (in progress)
+## Version 1.2 – schedules (released)
 **Done**
 - Daily reset always at the set time: the clock-forward check uses a clock anchor per boot (before,
   the reset could come hours late if a period was first noticed late, e.g. phone unused around
@@ -78,7 +78,7 @@ Where Lares stands and what comes next. Finished work is described in more detai
 - Schedules (see below): model, evaluation, window budgets, Room 1 → 2 (auto migration, schema
   export), export / import, change policy, schedule list and week-view editor (drag to move /
   resize, "now" line, shared timers, several days at once, cancel with confirmation), mode selection with
-  the schedule dropdown, state on the main and block screens. Still to do: on-device testing.
+  the schedule dropdown, state on the main and block screens.
 - First setup: welcome screen with the color choice, then a short skippable tour (what Lares blocks,
   always blocked / daily limit / schedule, schedules, the guardian code) before the guardian takes
   over; icon circles at the bottom show where you are in the setup.
@@ -93,20 +93,6 @@ Where Lares stands and what comes next. Finished work is described in more detai
 - Tablets and landscape: info boxes in a left column, schedule editor with the fields next to the
   calendar, grids in the add screen, group cards in two columns on very wide screens, readable
   maximum widths for text screens, setup and the block screen.
-
-**Carried over from 1.1**
-- **Device tests** on other manufacturers (Samsung, Pixel, Xiaomi): add their settings packages
-  (e.g. Samsung's `com.samsung.accessibility`, Huawei / Honor's system manager), verify the
-  address-bar ids and the settings-page detection, test Usage access mode with aggressive
-  background limits.
-- **Android 13+ "active apps" panel** (quick settings) can stop Usage access mode: detect it
-  faster than the gap check, and point users to Accessibility mode.
-- **Device-admin policy** check (Google Play).
-- **At release:** store descriptions (EN / DE / FR) and the root `README.md` are already updated
-  for 1.2 – paste the descriptions into the Play Console with the release, and change the README
-  status line to "version 1.2.0 – available on Google Play".
-- **Room migration test** (1 → 2 with data) – no instrumented tests yet; at least install 1.1,
-  add rules / groups, then update to 1.2 on a device.
 
 **Schedules** (decided 2026-11-25)
 - **Mode per rule / group:** *Always blocked*, *Daily limit* or *Schedule* (dropdown with the
@@ -157,6 +143,17 @@ Where Lares stands and what comes next. Finished work is described in more detai
   schedule switch needs the code.
 
 ## Version 1.3 – stats & pause code (planned)
+**Carried over from 1.1 / 1.2**
+- **Device tests** on other manufacturers (Samsung, Pixel, Xiaomi): add their settings packages
+  (e.g. Samsung's `com.samsung.accessibility`, Huawei / Honor's system manager), verify the
+  address-bar ids and the settings-page detection, test Usage access mode with aggressive
+  background limits.
+- **Android 13+ "active apps" panel** (quick settings) can stop Usage access mode: detect it
+  faster than the gap check, and point users to Accessibility mode.
+- **Device-admin policy** check (Google Play).
+- **Room migration test** (1 → 2 with data) – no instrumented tests yet; at least install 1.1,
+  add rules / groups, then update to 1.2 on a device.
+
 **Stats on the main screen**
 - Some usage statistics in the main view (e.g. time per rule / group over the last days). Needs
   keeping older usage periods (today only the current one is stored).
