@@ -156,11 +156,23 @@ columns).
   on, returned via `revokeSelfPermissionOnKill` when all are off.
 
 `ui`
-- Usage stats: card on the main screen (`StatsCardView`, last 7 days), stats page (`StatsScreen`);
-  the guardian's weekly summary (`WeeklySummary`, sent by `ProtectionCheckWorker` when due).
+- Usage stats: card on the main screen (`StatsCardView`, last 7 days), stats page (`StatsScreen`,
+  tap a bar for its breakdown: `StatsViewModel.select`); the guardian's weekly summary
+  (`WeeklySummary`, sent by `ProtectionCheckWorker` at the chosen weekday / time, `lastDue`).
+- Chart (`StatsChart.kt`): `StatsChartRenderer` draws on an `android.graphics.Canvas` – in the app
+  via the Compose canvas, in the widget into a bitmap. Bars = share of the allowed time, split into
+  `ChartSegment`s per rule / group (`StatsOwners.kt`: top 4, "other", private ones merged without
+  name; rules / groups switched off now are dropped and the bar shrinks, `BarSplit.shownFraction`);
+  colors / icons from `ownerLooks` (template brand color → app icon's average color → letter
+  palette). Line = times blocked; left axis percent, right axis blocks.
 - Widgets (`widget/LaresWidgets.kt`, Jetpack Glance): "Time left", "Today", "Last 7 days";
-  `WidgetData.load` reads everything once per update, `WidgetRefresher` updates them about once a
-  minute from `BlockingController` while the screen is on and when leaving Lares.
+  `WidgetData.load` reads everything once per update. `WidgetRefresher` (debounced) is called by
+  `BlockingController` when a home screen comes to the front (after saving the counts), on rule /
+  state changes, blocks and the daily reset, about once a minute while the screen is on, and when
+  leaving Lares.
+- "What's new" (`platform/WhatsNew.kt`, `WhatsNewDialog`): after an update, the store changelogs of
+  the versions since `AppSettings.lastSeenVersionCode`, copied into `assets/whatsnew/` by the Gradle
+  task `generateWhatsNewAssets`; the first setup marks the version as seen.
 - Wide screens (tablets, landscape): the main screen puts the info boxes in a left column from
   840 dp (group cards in two columns from 1200 dp; 600–840 dp: info boxes as tiles); the schedule
   editor puts name / "outside" next to the full-height calendar from 600 dp; template and app lists

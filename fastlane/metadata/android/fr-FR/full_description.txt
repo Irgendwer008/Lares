@@ -9,6 +9,11 @@ Lares t’aide à passer moins de temps sur les réseaux sociaux. Tu choisis les
 • Un petit compte à rebours pendant les dernières minutes et des avertissements facultatifs avant un blocage.
 • Exporte, partage et importe tes règles – aussi avec l’extension de navigateur.
 
+<b>Statistiques d’utilisation et widgets</b>
+• Vois quelle part de ton temps autorisé tu as utilisée : les 7 derniers jours sur l’écran principal, répartis entre les applis concernées, et le nombre de blocages. Détails sur une page dédiée. Facultatif, reste sur le téléphone.
+• Le gardien peut masquer des règles comme « privées » et recevoir un résumé hebdomadaire facultatif (totaux uniquement).
+• Widgets pour l’écran d’accueil : temps restant, aujourd’hui et les 7 derniers jours.
+
 <b>Code du gardien</b>
 • Le gardien définit un mot de passe ou une appli d’authentification (TOTP), ainsi qu’un code de récupération à usage unique.
 • Par défaut, toute modification des règles exige le code ; en option, seul l’assouplissement.
@@ -21,7 +26,7 @@ Lares t’aide à passer moins de temps sur les réseaux sociaux. Tu choisis les
 • Prévenir le gardien des tentatives de contournement – via Telegram, ntfy, e-mail, Matrix ou un webhook : autorisations désactivées, interruptions de la protection, heure modifiée, codes incorrects répétés.
 
 <b>Confidentialité</b>
-Lares fonctionne entièrement sur ton téléphone : pas de compte, pas d’analyse, pas de pistage, pas de publicité. Il se connecte à Internet uniquement pour envoyer des notifications au gardien, aux services que tu configures toi-même. Il ne demande que les autorisations dont tes paramètres ont besoin.
+Lares fonctionne entièrement sur ton téléphone : pas de compte, pas d’analyse, pas de pistage, pas de publicité. Les statistiques d’utilisation ne quittent jamais le téléphone. Il se connecte à Internet uniquement pour envoyer des notifications au gardien, aux services que tu configures toi-même. Il ne demande que les autorisations dont tes paramètres ont besoin.
 
 <b>Autorisations</b>
 • Service d’accessibilité (mode recommandé) : pour détecter quelle appli est ouverte, lire la barre d’adresse des navigateurs pris en charge et reconnaître les pages des paramètres propres à Lares. Rien d’autre de l’écran n’est lu, et rien n’est enregistré ni envoyé.

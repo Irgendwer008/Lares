@@ -26,4 +26,15 @@ class StatsOwnersTest {
         assertEquals(15L, split.segments.first { it.key == ChartSegment.OTHER }.millis)
         assertEquals(1f, split.shownFraction, 0.001f)
     }
+
+    @Test
+    fun `weekly share counts days without a record with the week's allowed time`() {
+        val zone = java.time.ZoneOffset.UTC
+        fun start(d: String) = java.time.LocalDate.parse(d).atStartOfDay(zone).toInstant().toEpochMilli()
+        // Monday 2026-12-07 used 30 of 60 min; nothing recorded Tue–Sun; "today" is Sunday 12-13.
+        val days = listOf(de.lares_app.core.stats.StatsDay(start("2026-12-07"), 30 * min, 0, 60 * min))
+        val bars = weeklyBars(days, start("2026-12-13"), java.time.DayOfWeek.MONDAY, zone)
+        assertEquals(1, bars.size)
+        assertEquals(7 * 60 * min, bars.single().allowedMillis)
+    }
 }

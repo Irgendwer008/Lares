@@ -49,6 +49,12 @@ class WeeklySummary(
             settings.weeklySummarySent(now) // switched on by an older path: start counting now
             return@withLock
         }
+        if (last > now + DAY_MILLIS) {
+            // Recorded with the clock set ahead: start over now – otherwise no summary would be due
+            // until that date.
+            settings.weeklySummarySent(now)
+            return@withLock
+        }
         if (last >= lastDue(now, s.weeklySummaryDay, s.weeklySummaryMinute, zone())) return@withLock
         usage.refreshPeriod()
         usage.flush()

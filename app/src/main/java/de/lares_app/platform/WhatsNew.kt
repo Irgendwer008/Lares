@@ -6,6 +6,7 @@
 package de.lares_app.platform
 
 import android.content.Context
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.content.pm.PackageInfoCompat
 import de.lares_app.core.data.StateStore
 
@@ -25,8 +26,8 @@ class WhatsNew(private val context: Context, private val store: StateStore) {
     /** What to show now (empty: nothing new, or still in the first setup). */
     suspend fun pending(): List<WhatsNewEntry> {
         val settings = store.current().settings
-        // Updated from a version that didn't remember this yet (1.2 and older): show this version.
-        val last = settings.lastSeenVersionCode ?: if (settings.setupComplete) currentCode - 1 else return emptyList()
+        // Updated from a version that didn't remember this yet (1.2 and older): everything since 1.2.
+        val last = settings.lastSeenVersionCode ?: if (settings.setupComplete) BEFORE_TRACKING else return emptyList()
         if (last >= currentCode) return emptyList()
         val entries = versions().filter { it in (last + 1)..currentCode }.sortedDescending().mapNotNull(::entry)
         if (entries.isEmpty()) markSeen() // nothing written for this version: don't ask again
@@ -42,7 +43,8 @@ class WhatsNew(private val context: Context, private val store: StateStore) {
 
     private fun localeDir(): String {
         val dirs = context.assets.list(ROOT).orEmpty().toSet()
-        val language = context.resources.configuration.locales[0].language
+        // The app's own language (Settings → Language) if chosen, otherwise the system's.
+        val language = AppCompatDelegate.getApplicationLocales()[0]?.language ?: context.resources.configuration.locales[0].language
         return dirs.firstOrNull { it.substringBefore('-') == language } ?: FALLBACK
     }
 
@@ -59,5 +61,8 @@ class WhatsNew(private val context: Context, private val store: StateStore) {
     private companion object {
         const val ROOT = "whatsnew"
         const val FALLBACK = "en-US"
+
+        /** 1.2.0, the last version without `AppSettings.lastSeenVersionCode`. */
+        const val BEFORE_TRACKING = 10200
     }
 }

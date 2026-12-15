@@ -8,7 +8,7 @@ Where Lares stands and what comes next. Finished work is described in more detai
 | [1.0.0](#version-100--first-release-released) | First release: app and website blocking, guardian code, protection | Released on Google Play (2026-11-15) |
 | [1.1](#version-11--blocking-gaps-sharing-french-released) | Blocking gaps, multiple countdowns, sharing, French | Released on Google Play |
 | [1.2](#version-12--schedules-released) | Schedules (time windows per weekday), code for every rule change | Released on Google Play |
-| [1.3](#version-13--stats--widgets-in-progress) | Usage stats, weekly summary for the guardian, widgets | In progress |
+| [1.3](#version-13--stats--widgets-released) | Usage stats, weekly summary for the guardian, widgets, "What's new" | Released on Google Play |
 | [1.4](#version-14--sync--linux-companion-planned) | Sync between devices, Linux companion | Planned |
 | [1.5](#version-15--pause-code-planned) | Pause code (second TOTP for short pauses) | Planned |
 | [Later](#later--ideas) | Ideas | To be decided |
@@ -143,19 +143,8 @@ Where Lares stands and what comes next. Finished work is described in more detai
   to 1.1 (tightening free). There, switching a rule to *Always blocked* is free; any other mode or
   schedule switch needs the code.
 
-## Version 1.3 – stats & widgets (in progress)
-**Carried over from 1.1 / 1.2**
-- **Device tests** on other manufacturers (Samsung, Pixel, Xiaomi): add their settings packages
-  (e.g. Samsung's `com.samsung.accessibility`, Huawei / Honor's system manager), verify the
-  address-bar ids and the settings-page detection, test Usage access mode with aggressive
-  background limits.
-- **Android 13+ "active apps" panel** (quick settings) can stop Usage access mode: detect it
-  faster than the gap check, and point users to Accessibility mode.
-- **Device-admin policy** check (Google Play).
-- **Room migration test** (1 → 2 → 3 with data) – no instrumented tests yet; at least install the
-  previous version, add rules / groups, then update on a device.
-
-**Usage stats** (decided 2026-12-14) – done in code, device test open
+## Version 1.3 – stats & widgets (released)
+**Usage stats** (decided 2026-12-14) – done
 - Recorded per stats day (= usage period, so a day starts at the reset time): only time counted
   toward limits and timers, time per rule / group (with its name), how often a block screen was
   shown, and the day's allowed time (limits and timers). Room schema 2 → 3 (`stats_days`,
@@ -177,7 +166,7 @@ Where Lares stands and what comes next. Finished work is described in more detai
   free, off and changing the time need the code.
   Needs usage stats and "Notify guardian".
 
-**"What's new" dialog** – done in code, device test open
+**"What's new" dialog** – done
 - After an update (first start of a new version), a dialog over the main screen shows the version's
   highlights – the store "What's new" texts, copied into the app by the build
   (`generateWhatsNewAssets`, `assets/whatsnew/<locale>/<versionCode>.txt`) – newest first if
@@ -185,7 +174,7 @@ Where Lares stands and what comes next. Finished work is described in more detai
   marks the version as seen); updates from 1.2 and older are recognized by the completed setup.
   Also in Settings → What's new. `AppSettings.lastSeenVersionCode`.
 
-**Widgets** (Jetpack Glance) – done in code, device test open
+**Widgets** (Jetpack Glance) – done
 - "Time left": rules / groups with a limit or schedule, what runs out first on top, with bars;
   small size = only the first.
 - "Today": time today, times blocked, protection status (protected / unlocked / paused).
@@ -199,6 +188,17 @@ Where Lares stands and what comes next. Finished work is described in more detai
 Share rules and used time between several devices (e.g. phone and Linux laptops), without a
 server of Lares' own: through an MQTT broker the user configures (own server or one they choose),
 end-to-end encrypted.
+
+**Carried over from 1.1 – 1.3**
+- **Device tests** on other manufacturers (Samsung, Pixel, Xiaomi): add their settings packages
+  (e.g. Samsung's `com.samsung.accessibility`, Huawei / Honor's system manager), verify the
+  address-bar ids and the settings-page detection, test Usage access mode with aggressive
+  background limits.
+- **Android 13+ "active apps" panel** (quick settings) can stop Usage access mode: detect it
+  faster than the gap check, and point users to Accessibility mode.
+- **Device-admin policy** check (Google Play).
+- **Room migration test** (1 → 2 → 3 with data) – no instrumented tests yet; at least install the
+  previous version, add rules / groups, then update on a device.
 
 **Design**
 - **One counter per device, never a shared total:** each device publishes only its own used time

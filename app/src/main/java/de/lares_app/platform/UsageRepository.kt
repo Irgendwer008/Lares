@@ -5,7 +5,6 @@
  */
 package de.lares_app.platform
 
-import de.lares_app.blocking.BlockingLog
 import de.lares_app.core.blocking.UsageCounter
 import de.lares_app.core.blocking.UsageSnapshot
 import de.lares_app.core.data.ScheduleStore
@@ -203,7 +202,6 @@ class UsageRepository(
     private suspend fun flushStatsLocked() {
         val settings = store.current().settings
         val d = day
-        BlockingLog.d { "stats flush: enabled=${settings.statsEnabled} day=${d?.dayStartMillis} used=${d?.usedMillis} owners=${d?.owners}" }
         if (d == null || !settings.statsEnabled) return
         val ruleEntities = ruleDao.all()
         val groupEntities = groupDao.all()

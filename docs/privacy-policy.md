@@ -1,6 +1,6 @@
 # Privacy Policy – Lares
 
-_Last updated: 2026-12-14_
+_Last updated: 2026-12-15_
 
 Lares works entirely on your phone.
 
@@ -17,7 +17,7 @@ Lares works entirely on your phone.
   day the time counted toward limits and timers, how often something was blocked, and the time per
   rule / group with its name. It stays on the phone until stats are switched off, which deletes it.
   Rules and groups marked as private (set by the guardian) are recorded too, but never shown by
-  name – not on the stats page and not in the "Time left" widget.
+  name or icon – neither in the charts and on the stats page nor in the widgets.
   Home screen widgets show the same data on your home screen.
 - They are excluded from Android cloud backups and device-to-device transfers.
 - The guardian code is stored only as a salted hash (password) or encrypted with an Android
@@ -47,8 +47,9 @@ Lares works entirely on your phone.
 - Some links open in your browser, which loads them – Lares itself sends nothing: Lares' neutral
   page shown when a website is blocked (`irgendwer008.github.io/Lares/blocked/`, a static page
   without scripts or external resources, hosted on GitHub Pages – GitHub's privacy policy
-  applies), manufacturer tips (dontkillmyapp.com), the browser extension's pages (addons.mozilla.org, GitHub)
-  and the pages of the open-source libraries.
+  applies), manufacturer tips (dontkillmyapp.com), the browser extension's pages (addons.mozilla.org, GitHub),
+  the changelog ("All changes" in "What's new", also on GitHub Pages) and the pages of the
+  open-source libraries.
 - Channel tokens and email passwords are stored encrypted with an Android Keystore key on the phone.
 - Exported rule files contain rules, groups and schedules – no tokens or usage data. If "Include authenticator
   code" is on, they also contain the authenticator (TOTP) secret, encrypted with the recovery code

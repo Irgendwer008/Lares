@@ -338,7 +338,7 @@
     <string name="stats_legend_private">Privé</string>
     <string name="stats_axis_percent">%1$d %%</string>
     <string name="stats_share">%1$d %% du temps autorisé</string>
-    <string name="stats_tap_hint">Touchez une barre pour voir de quelles règles et quels groupes elle se compose.</string>
+    <string name="stats_tap_hint">Touche une barre pour voir de quelles règles et quels groupes elle se compose.</string>
     <string name="stats_week_of">Semaine du %1$s</string>
     <string name="stats_empty_day">Aucun temps compté dans une limite ou un minuteur.</string>
     <string name="widget_time_left_name">Lares – temps restant</string>

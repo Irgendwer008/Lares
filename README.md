@@ -9,7 +9,7 @@ apps and websites to block – always, after a daily time limit, or by a weekly 
 the rules needs a code that only a trusted person – your **guardian**, e.g. a friend or family
 member – knows.
 
-> **Status:** version 1.2.0 – available on Google Play.
+> **Status:** version 1.3.0 – available on Google Play.
 
 Disclaimer: This app would not have been possible without the use of AI. While everything
 generated was checked over, there may still be bugs hidden in the code. If you find any, feel free
@@ -36,6 +36,11 @@ for your bug!
   webhook): permissions turned off, protection gaps, clock changes, repeated wrong codes.
 - **Countdown and warnings** before something gets blocked; usage bars and schedule states on the
   main screen.
+- **Usage stats** (optional, stays on the phone) – the last 7 days on the main screen as a chart:
+  share of the allowed time used, split into the apps and groups behind it, and how often
+  something was blocked; a stats page for 30 days or everything. The guardian can hide rules as
+  "private" and get a weekly summary (totals only).
+- **Home screen widgets** – time left, today, and the last 7 days.
 - **Export, share and import** rules – also with the browser extension.
 - **Two blocking modes** – Accessibility service (recommended) or usage access + overlay.
 - English, German and French; Lares colors or your wallpaper colors (Material You); phones and

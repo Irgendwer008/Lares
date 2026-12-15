@@ -9,6 +9,11 @@ Lares hilft dir, weniger Zeit mit Social Media zu verbringen. Du wählst die App
 • Ein kleiner Countdown in den letzten Minuten und optionale Warnungen, bevor etwas gesperrt wird.
 • Regeln exportieren, teilen und importieren – auch mit der Browser-Erweiterung.
 
+<b>Nutzungsstatistik und Widgets</b>
+• Sieh, wie viel deiner erlaubten Zeit du genutzt hast: die letzten 7 Tage auf der Startseite, aufgeteilt auf die Apps dahinter, und wie oft etwas gesperrt wurde. Details für 30 Tage oder alles auf einer eigenen Seite. Optional, bleibt auf dem Handy.
+• Der Guardian kann Regeln als „privat“ ausblenden und eine optionale Wochenübersicht bekommen (nur Summen).
+• Startbildschirm-Widgets: Restzeit, heute und die letzten 7 Tage.
+
 <b>Guardian-Code</b>
 • Der Guardian legt ein Passwort oder eine Authenticator-App (TOTP) fest, dazu einen einmaligen Wiederherstellungscode.
 • Standardmäßig erfordert jede Änderung an den Regeln den Code; auf Wunsch nur das Lockern.
@@ -21,7 +26,7 @@ Lares hilft dir, weniger Zeit mit Social Media zu verbringen. Du wählst die App
 • Den Guardian über Umgehungsversuche benachrichtigen – per Telegram, ntfy, E-Mail, Matrix oder Webhook: ausgeschaltete Berechtigungen, Schutzlücken, verstellte Uhrzeit, wiederholt falsche Codes.
 
 <b>Datenschutz</b>
-Lares arbeitet vollständig auf deinem Handy: kein Konto, keine Analyse, kein Tracking, keine Werbung. Es verbindet sich nur mit dem Internet, um Guardian-Benachrichtigungen an die Dienste zu senden, die du selbst einrichtest. Es fragt nur nach den Berechtigungen, die deine Einstellungen brauchen.
+Lares arbeitet vollständig auf deinem Handy: kein Konto, keine Analyse, kein Tracking, keine Werbung. Die Nutzungsstatistik verlässt das Handy nie. Es verbindet sich nur mit dem Internet, um Guardian-Benachrichtigungen an die Dienste zu senden, die du selbst einrichtest. Es fragt nur nach den Berechtigungen, die deine Einstellungen brauchen.
 
 <b>Berechtigungen</b>
 • Bedienungshilfe (empfohlener Modus): um zu erkennen, welche App geöffnet ist, die Adressleiste unterstützter Browser zu lesen und Lares' eigene Einstellungsseiten zu erkennen. Sonst wird nichts vom Bildschirm gelesen, und nichts wird gespeichert oder gesendet.

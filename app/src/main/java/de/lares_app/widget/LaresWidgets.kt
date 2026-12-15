@@ -13,6 +13,12 @@ import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.TextUnit
@@ -89,6 +95,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.time.Instant
 import java.time.LocalDateTime
@@ -216,19 +224,25 @@ data class WidgetData(
 class WidgetRefresher(private val context: Context) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private var pending: Job? = null
+    private var pendingBefore: (suspend () -> Unit)? = null
 
     /**
      * Redraws all widgets. Calls in quick succession (several changes, switching apps fast) are
-     * merged into one, [DEBOUNCE_MILLIS] after the last; [before] runs first (e.g. saving the
-     * latest counts).
+     * merged into one, [DEBOUNCE_MILLIS] after the last; a [before] (e.g. saving the latest counts)
+     * of any of them runs first.
      */
     @Synchronized
     fun refresh(before: (suspend () -> Unit)? = null) {
+        if (before != null) pendingBefore = before
         pending?.cancel()
         pending = scope.launch {
             delay(DEBOUNCE_MILLIS)
+            val first = synchronized(this@WidgetRefresher) { pendingBefore.also { pendingBefore = null } }
+            runCatching { first?.invoke() }
+            // Widgets whose session is still running reload through this (Glance only recomposes
+            // them); the others start a new session and load anyway.
+            version.update { it + 1 }
             runCatching {
-                before?.invoke()
                 TimeLeftWidget().updateAll(context)
                 TodayWidget().updateAll(context)
                 WeekWidget().updateAll(context)
@@ -236,9 +250,24 @@ class WidgetRefresher(private val context: Context) {
         }
     }
 
-    private companion object {
-        const val DEBOUNCE_MILLIS = 400L
+    companion object {
+        private const val DEBOUNCE_MILLIS = 400L
+
+        /** Counts the refreshes – a running widget session reloads its data when it changes. */
+        internal val version = MutableStateFlow(0)
     }
+}
+
+/** The widget's data, loaded now and again on every refresh while the session runs. */
+@Composable
+private fun rememberWidgetData(context: Context, initial: WidgetData): WidgetData {
+    val version by WidgetRefresher.version.collectAsState()
+    var data by remember { mutableStateOf(initial) }
+    val loadedAt = remember { version }
+    LaunchedEffect(version) {
+        if (version != loadedAt) data = WidgetData.load(context)
+    }
+    return data
 }
 
 // ---- Widgets -----------------------------------------------------------------------------------
@@ -251,8 +280,11 @@ class TimeLeftWidget : GlanceAppWidget() {
     override val sizeMode = SizeMode.Responsive(setOf(SMALL, MEDIUM))
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
-        val data = WidgetData.load(context)
-        provideContent { WidgetFrame(data) { TimeLeftContent(data) } }
+        val initial = WidgetData.load(context)
+        provideContent {
+            val data = rememberWidgetData(context, initial)
+            WidgetFrame(data) { TimeLeftContent(data) }
+        }
     }
 }
 
@@ -265,8 +297,11 @@ class TodayWidget : GlanceAppWidget() {
     override val sizeMode = SizeMode.Responsive(setOf(SMALL, MEDIUM))
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
-        val data = WidgetData.load(context)
-        provideContent { WidgetFrame(data) { TodayContent(data) } }
+        val initial = WidgetData.load(context)
+        provideContent {
+            val data = rememberWidgetData(context, initial)
+            WidgetFrame(data) { TodayContent(data) }
+        }
     }
 }
 
@@ -280,8 +315,11 @@ class WeekWidget : GlanceAppWidget() {
     override val sizeMode = SizeMode.Exact
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
-        val data = WidgetData.load(context)
-        provideContent { WidgetFrame(data, openStats = true) { WeekContent(data) } }
+        val initial = WidgetData.load(context)
+        provideContent {
+            val data = rememberWidgetData(context, initial)
+            WidgetFrame(data, openStats = true) { WeekContent(data) }
+        }
     }
 }
 

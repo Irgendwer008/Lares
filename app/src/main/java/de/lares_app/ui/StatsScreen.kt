@@ -64,6 +64,7 @@ import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import java.time.DayOfWeek
 import java.time.Instant
@@ -138,17 +139,25 @@ internal fun weeklyBars(
     val byWeek = byDate(days, zone).entries.groupBy({ weekOf(it.key) }, { it.value })
     val thisWeek = weekOf(today)
     val rowsByWeek = rows.groupBy { weekOf(Instant.ofEpochMilli(it.dayStartMillis).atZone(zone).toLocalDate()) }
-    var week = byWeek.keys.minOrNull() ?: thisWeek
+    val firstDate = byDate(days, zone).keys.minOrNull() ?: today
+    var week = weekOf(firstDate)
     val bars = mutableListOf<ChartBar>()
     while (!week.isAfter(thisWeek)) {
         val list = byWeek[week].orEmpty()
+        // Days without a record (nothing used, nothing blocked) still had an allowed time: count
+        // them with the week's average, from the first recorded day up to today.
+        val known = list.filter { it.allowedMillis > 0 }
+        val from = maxOf(week, firstDate)
+        val until = minOf(week.plusDays(6), today)
+        val daysInWeek = (java.time.temporal.ChronoUnit.DAYS.between(from, until) + 1).coerceAtLeast(1)
+        val allowed = if (known.isEmpty()) 0L else known.sumOf { it.allowedMillis } / known.size * daysInWeek
         val split = segments(rowsByWeek[week].orEmpty().map { it.owner to it.usedMillis }, private, hidden)
         bars += ChartBar(
             week,
             list.sumOf { it.usedMillis },
             list.sumOf { it.blocks },
             highlighted = week == thisWeek,
-            allowedMillis = list.sumOf { it.allowedMillis },
+            allowedMillis = allowed,
             segments = split.segments,
             shownFraction = split.shownFraction,
         )
@@ -197,10 +206,11 @@ class StatsViewModel @Inject constructor(
     /** "Private" rules / groups: counted in the totals, but not listed by name. */
     private val privateOwners = store.state.map { it.settings.statsExcludedOwners }.distinctUntilChanged()
 
+    private val _selected = MutableStateFlow<Int?>(null)
+
     private val _range = MutableStateFlow(savedState.get<String>(KEY_RANGE)?.let { runCatching { StatsRange.valueOf(it) }.getOrNull() } ?: StatsRange.WEEK)
     private val state = savedState
 
-    private val _selected = MutableStateFlow<Int?>(null)
 
     /** Tap on a bar: its breakdown below the chart (null clears it). */
     fun select(index: Int?) {
@@ -214,6 +224,7 @@ class StatsViewModel @Inject constructor(
     }
 
     private val todayStart: Flow<Long> = usage.usage.map { it?.periodStartMillis }.filterNotNull().distinctUntilChanged()
+        .onEach { _selected.value = null } // a new day shifts the bars: the selection would move
 
     /** null while loading. */
     val page: StateFlow<StatsPage?> = combine(_range, todayStart, ::Pair).flatMapLatest { (range, today) ->
@@ -241,8 +252,9 @@ class StatsViewModel @Inject constructor(
 
     private fun pageFlow(range: StatsRange, today: Long): Flow<StatsPage> = run {
         val from = when (range) {
-            StatsRange.WEEK -> today - 7 * DAY_MILLIS
-            StatsRange.MONTH -> today - 30 * DAY_MILLIS
+            // The shown days only (half a day of tolerance for DST): the list adds up to the total.
+            StatsRange.WEEK -> today - 6 * DAY_MILLIS - DAY_MILLIS / 2
+            StatsRange.MONTH -> today - 29 * DAY_MILLIS - DAY_MILLIS / 2
             StatsRange.ALL -> 0L
         }
         combine(stats.days(from), stats.owners(from), stats.ownerDays(from), privateOwners, disabled) { days, allOwners, rows, private, hidden ->
@@ -389,7 +401,7 @@ fun StatsScreen(onBack: () -> Unit, vm: StatsViewModel = hiltViewModel()) {
                 p.selection?.let { sel -> item(key = "selection") { SelectionCard(sel, p.range == StatsRange.ALL, p.looks, onClose = { vm.select(null) }) } }
                 if (p.owners.isNotEmpty()) {
                     item { Text(stringResource(R.string.stats_by_rule), style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 8.dp)) }
-                    items(p.owners, key = { it.name + it.kind }) { owner -> OwnerRow(owner, p.looks[owner.owner]) }
+                    items(p.owners, key = { it.owner }) { owner -> OwnerRow(owner, p.looks[owner.owner]) }
                 } else {
                     item { Text(stringResource(R.string.stats_empty), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 8.dp)) }
                 }

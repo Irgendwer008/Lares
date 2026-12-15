@@ -494,7 +494,7 @@ fun SettingsScreen(
     }
     if (showWhatsNew) {
         val entry = remember { vm.latestWhatsNew() }
-        entry?.let { WhatsNewDialog(listOf(it), onDismiss = { showWhatsNew = false }) }
+        if (entry != null) WhatsNewDialog(listOf(entry), onDismiss = { showWhatsNew = false }) else LaunchedEffect(Unit) { showWhatsNew = false }
     }
     if (confirmStatsOff) {
         AlertDialog(

@@ -6,7 +6,7 @@ only the most important changes and link here
 (<https://irgendwer008.github.io/Lares/changelog.html>); this file is the complete version. Keep it up to date with every
 user-visible change, and paste a version's section into its GitHub release when tagging.
 
-## 1.3.0 – in progress
+## 1.3.0 – 2026-12-15
 
 ### Usage stats (new)
 - Lares now records how much time counted toward your limits and timers, and how often something

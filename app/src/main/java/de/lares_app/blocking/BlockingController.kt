@@ -551,8 +551,6 @@ class BlockingController(
         val now = clock.elapsedMillis()
         lastBlocked?.let { (p, at) -> if (p == pkg && now - at < BLOCK_DEBOUNCE_MILLIS) return }
         lastBlocked = pkg to now
-        usage.recordBlock() // stats: how often something was blocked
-        widgets.refresh { usage.flush() }
         val websiteRule = rules.firstOrNull { it.id == decision.ruleId }?.takeIf { it.type == RuleType.WEBSITE }
         // The rule as enforced (in a group: the group's schedule).
         val fromSchedule = decision.reason == BlockReason.SCHEDULE ||
@@ -571,6 +569,11 @@ class BlockingController(
                 schedule = fromSchedule,
             ),
         )
+        // Stats after the block screen: never delays it, and a database error can't stop it.
+        scope?.launch {
+            runCatching { usage.recordBlock() } // counts the block and saves the counts
+            widgets.refresh()
+        }
     }
 
     private suspend fun warn(pkg: String, decision: Decision.Allow, remainingMillis: Long) {
