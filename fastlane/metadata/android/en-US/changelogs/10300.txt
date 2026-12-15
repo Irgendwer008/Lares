@@ -1,0 +1,6 @@
+• Usage stats: the last 7 days on the main screen, details on their own page (can be switched off)
+• Widgets: time left, today and the last 7 days
+• Private: the guardian can hide rules and groups by name in the stats and widgets
+• Optional weekly summary for the guardian, on a day and time of your choice
+
+All changes: https://irgendwer008.github.io/Lares/changelog.html

@@ -42,13 +42,17 @@ import de.lares_app.platform.DataStoreStateStore
 import de.lares_app.platform.ExemptApps
 import de.lares_app.platform.InstalledBrowsers
 import de.lares_app.platform.LimitNotifier
+import de.lares_app.platform.StatsRepository
 import de.lares_app.platform.UsageRepository
 import de.lares_app.platform.KeystoreSecretCipher
+import de.lares_app.platform.WeeklySummary
+import de.lares_app.platform.WhatsNew
 import de.lares_app.platform.db.LaresDatabase
 import de.lares_app.platform.db.RoomGroupStore
 import de.lares_app.platform.db.RoomRuleStore
 import de.lares_app.platform.db.RoomScheduleStore
 import de.lares_app.platform.db.RoomTamperLog
+import de.lares_app.widget.WidgetRefresher
 import javax.inject.Singleton
 
 /** Wires the pure core classes to their Android implementations. */
@@ -127,8 +131,26 @@ object AppModule {
     fun limitNotifier(@ApplicationContext context: Context) = LimitNotifier(context)
 
     @Provides @Singleton
-    fun usageRepository(db: LaresDatabase, store: StateStore, clock: Clock) =
-        UsageRepository(db.usageDao(), db.groupDao(), db.ruleDao(), db.scheduleDao(), store, clock)
+    fun statsRepository(db: LaresDatabase) = StatsRepository(db.statsDao())
+
+    @Provides @Singleton
+    fun whatsNew(@ApplicationContext context: Context, store: StateStore) = WhatsNew(context, store)
+
+    @Provides @Singleton
+    fun weeklySummary(
+        store: StateStore,
+        settings: SettingsRepository,
+        stats: StatsRepository,
+        usage: UsageRepository,
+        channels: AlertChannelRepository,
+        sender: AlertSender,
+        messages: AlertMessages,
+        clock: Clock,
+    ) = WeeklySummary(store, settings, stats, usage, channels, sender, messages, clock)
+
+    @Provides @Singleton
+    fun usageRepository(db: LaresDatabase, store: StateStore, clock: Clock, schedules: ScheduleStore) =
+        UsageRepository(db.usageDao(), db.groupDao(), db.ruleDao(), db.scheduleDao(), db.statsDao(), schedules, store, clock)
 
     @Provides @Singleton
     fun blockingController(
@@ -144,7 +166,11 @@ object AppModule {
         unlockManager: UnlockManager,
         clock: Clock,
         @ApplicationContext context: Context,
-    ) = BlockingController(rules, groups, schedules, store, usage, exempt, InstalledBrowsers(context), catalog, notifier, monitor, unlockManager, clock)
+        widgets: WidgetRefresher,
+    ) = BlockingController(rules, groups, schedules, store, usage, exempt, InstalledBrowsers(context), catalog, notifier, monitor, unlockManager, clock, widgets)
+
+    @Provides @Singleton
+    fun widgetRefresher(@ApplicationContext context: Context) = WidgetRefresher(context)
 
     @Provides @Singleton
     fun usageMonitorStarter(@ApplicationContext context: Context, store: StateStore) = UsageMonitorStarter(context, store)

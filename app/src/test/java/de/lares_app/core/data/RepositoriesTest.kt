@@ -92,6 +92,35 @@ class RepositoriesTest {
         assertTrue(!store.current().settings.onlyLooseningNeedsCode)
     }
 
+    @Test fun statsOnFollowsTheRuleSettingOffAlwaysNeedsTheCode() = runTest {
+        // Fixture: "only loosening needs the code" is on.
+        assertNeedsCode { settings.setStatsEnabled(false) } // deletes the history
+        unlockApp()
+        settings.setStatsEnabled(false)
+        store.update { it.copy(unlock = it.unlock.copy(unlockedSession = null)) }
+        settings.setStatsEnabled(true) // free with "only loosening"
+        store.update { it.copy(settings = it.settings.copy(onlyLooseningNeedsCode = false, statsEnabled = false)) }
+        assertNeedsCode { settings.setStatsEnabled(true) } // every change needs the code
+    }
+
+    @Test fun privateAppsListAlwaysNeedsTheCode() = runTest {
+        assertNeedsCode { settings.setStatsExcludedOwners(setOf("r1")) } // even adding
+        unlockApp()
+        settings.setStatsPrivate("r1", private = true)
+        settings.setStatsPrivate("g2", private = true)
+        settings.setStatsPrivate("r1", private = false)
+        assertEquals(setOf("g2"), store.current().settings.statsExcludedOwners)
+    }
+
+    @Test fun weeklySummaryOnIsFreeOffNeedsTheCodeAndGoesWithTheStats() = runTest {
+        settings.setWeeklySummary(true, nowMillis = 1_000)
+        assertEquals(1_000L, store.current().settings.lastWeeklySummaryMillis)
+        assertNeedsCode { settings.setWeeklySummary(false, nowMillis = 2_000) }
+        unlockApp()
+        settings.setStatsEnabled(false)
+        assertTrue(!store.current().settings.weeklySummary)
+    }
+
     @Test fun nothingIsProtectedBeforeSetup() = runTest {
         val fresh = FakeStateStore()
         val freshStore = FakeRuleStore()

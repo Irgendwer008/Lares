@@ -61,7 +61,8 @@ only if a store forces divergence – currently none is planned.
   update check reads them); the build fails if they don't match.
 - Each release gets a git tag `v<versionName>` (F-Droid's update check can follow tags) and a
   changelog file `fastlane/metadata/android/<locale>/changelogs/<versionCode>.txt` (store "What's
-  new", max. 500 characters): only the most important changes, then "All changes:
+  new", max. 500 characters; the build also copies them into the app for the "What's new" dialog
+  after an update – so write them **before** building the release): only the most important changes, then "All changes:
   https://irgendwer008.github.io/Lares/changelog.html" (GitHub Pages renders
   [Changelog](changelog.md); DE / FR say it's in English). The complete changes go into the
   changelog; when tagging, paste that version's section into the GitHub release (Releases → Draft

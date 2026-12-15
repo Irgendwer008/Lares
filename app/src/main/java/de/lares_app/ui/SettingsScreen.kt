@@ -10,7 +10,13 @@ import android.text.format.DateFormat
 import android.Manifest
 import android.os.Build
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.FilterChip
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.Role
@@ -89,6 +95,7 @@ import de.lares_app.core.data.Protection
 import de.lares_app.core.data.UnlockMethod
 import java.io.ByteArrayOutputStream
 import java.io.InputStream
+import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
@@ -117,6 +124,9 @@ fun SettingsScreen(
     onOpenBrowserExtension: () -> Unit,
     vm: SettingsViewModel = hiltViewModel(),
 ) {
+    var showPrivateApps by rememberSaveable { mutableStateOf(false) }
+    var showWhatsNew by rememberSaveable { mutableStateOf(false) }
+    var confirmStatsOff by rememberSaveable { mutableStateOf(false) }
     val ui by vm.ui.collectAsStateWithLifecycle()
     /** The export text mentions the authenticator code only where the switch for it exists. */
     val exportDesc = if (ui.totpTransfer == TotpTransferState.NOT_TOTP) R.string.backup_export_desc_no_totp else R.string.backup_export_desc
@@ -125,6 +135,7 @@ fun SettingsScreen(
     val snackbar = remember { SnackbarHostState() }
     var showUnlock by remember { mutableStateOf(false) }
     var showResetTime by remember { mutableStateOf(false) }
+    var showSummaryTime by remember { mutableStateOf(false) }
     var showLanguage by remember { mutableStateOf(false) }
     var showBlockingMode by remember { mutableStateOf(false) }
     var showAbout by remember { mutableStateOf(false) }
@@ -191,6 +202,7 @@ fun SettingsScreen(
             when (event) {
                 SettingsEvent.OpenChangeCode -> onChangeCode()
                 is SettingsEvent.OpenChannel -> onOpenChannel(event.id)
+                SettingsEvent.OpenPrivateApps -> showPrivateApps = true
                 SettingsEvent.NeedsCode -> {
                     val result = snackbar.showSnackbar(needsCodeText, actionLabel = enterCodeText, withDismissAction = true)
                     if (result == SnackbarResult.ActionPerformed) showUnlock = true
@@ -325,11 +337,50 @@ fun SettingsScreen(
                 icon = R.drawable.ic_notifications,
                 onChange = { on -> requestWarning(on) { vm.setWarnings(ui.warnFiveMinutes, on) } },
             )
+            SwitchItem(
+                title = stringResource(R.string.settings_stats),
+                summary = stringResource(R.string.settings_stats_desc),
+                checked = ui.statsEnabled,
+                icon = R.drawable.ic_bar_chart,
+                // Off deletes the history: ask first.
+                onChange = { on -> if (on) vm.setStatsEnabled(true) else confirmStatsOff = true },
+            )
+            if (ui.statsEnabled) {
+                SettingsItem(
+                    title = stringResource(R.string.settings_stats_private),
+                    summary = if (ui.statsExcludedOwners.isEmpty()) {
+                        stringResource(R.string.settings_stats_private_none)
+                    } else {
+                        pluralStringResource(R.plurals.settings_stats_private_count, ui.statsExcludedOwners.size, ui.statsExcludedOwners.size)
+                    },
+                    icon = R.drawable.ic_lock,
+                    onClick = vm::openPrivateApps, // only while unlocked
+                )
+            }
 
             SettingsSubheader(stringResource(R.string.settings_group_protection))
             ProtectionSwitch(Protection.UNINSTALL, R.string.protection_uninstall, R.string.protection_uninstall_desc, R.drawable.ic_delete, ui, vm)
             ProtectionSwitch(Protection.SETTINGS_GUARD, R.string.protection_settings_guard, R.string.protection_settings_guard_desc, R.drawable.ic_shield, ui, vm)
             ProtectionSwitch(Protection.GUARDIAN_ALERTS, R.string.protection_alerts, R.string.protection_alerts_desc, R.drawable.ic_notifications_active, ui, vm)
+            // Weekly summary for the guardian: needs the notifications and the stats.
+            val summaryAvailable = Protection.GUARDIAN_ALERTS in ui.protections && ui.statsEnabled
+            SwitchItem(
+                title = stringResource(R.string.settings_weekly_summary),
+                summary = stringResource(if (summaryAvailable) R.string.settings_weekly_summary_desc else R.string.settings_weekly_summary_unavailable),
+                checked = ui.weeklySummary && summaryAvailable,
+                icon = R.drawable.ic_bar_chart,
+                enabled = summaryAvailable,
+                onChange = vm::setWeeklySummary,
+            )
+            if (ui.weeklySummary && summaryAvailable) {
+                val day = DayOfWeek.of(ui.weeklySummaryDay).getDisplayName(java.time.format.TextStyle.FULL, currentLocale())
+                SettingsItem(
+                    stringResource(R.string.settings_weekly_summary_time),
+                    stringResource(R.string.settings_weekly_summary_time_value, day, formatTime(LocalTime.of(ui.weeklySummaryMinute / 60, ui.weeklySummaryMinute % 60))),
+                    icon = R.drawable.ic_schedule,
+                    onClick = { showSummaryTime = true },
+                )
+            }
 
             // Greyed out while "Notify guardian" (above) is off.
             val alertsOn = Protection.GUARDIAN_ALERTS in ui.protections
@@ -410,6 +461,12 @@ fun SettingsScreen(
             // ================= Info =================
             SettingsHeader(stringResource(R.string.settings_section_info))
             SettingsItem(stringResource(R.string.about_title), stringResource(R.string.about_version, appVersion()), icon = R.drawable.ic_info, onClick = { showAbout = true })
+            SettingsItem(
+                stringResource(R.string.whats_new_title),
+                stringResource(R.string.whats_new_summary),
+                icon = R.drawable.ic_description,
+                onClick = { showWhatsNew = true },
+            )
             SettingsItem(stringResource(R.string.privacy_title), stringResource(R.string.privacy_summary), icon = R.drawable.ic_privacy_tip, onClick = onOpenPrivacy)
             SettingsItem(stringResource(R.string.license_title), stringResource(R.string.license_summary), icon = R.drawable.ic_description, onClick = { showLicense = true })
             SettingsItem(stringResource(R.string.libraries_title), stringResource(R.string.libraries_summary), icon = R.drawable.ic_code, onClick = onOpenLibraries)
@@ -423,6 +480,47 @@ fun SettingsScreen(
     }
 
     if (showUnlock) UnlockDialog(onDismiss = { showUnlock = false })
+    if (showPrivateApps) {
+        val choices by vm.statsOwnerChoices.collectAsStateWithLifecycle()
+        PrivateAppsDialog(
+            choices = choices,
+            initial = ui.statsExcludedOwners,
+            onSave = { owners ->
+                vm.setStatsExcludedOwners(owners)
+                showPrivateApps = false
+            },
+            onDismiss = { showPrivateApps = false },
+        )
+    }
+    if (showWhatsNew) {
+        val entry = remember { vm.latestWhatsNew() }
+        entry?.let { WhatsNewDialog(listOf(it), onDismiss = { showWhatsNew = false }) }
+    }
+    if (confirmStatsOff) {
+        AlertDialog(
+            onDismissRequest = { confirmStatsOff = false },
+            title = { Text(stringResource(R.string.stats_off_title)) },
+            text = { Text(stringResource(R.string.stats_off_body)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    confirmStatsOff = false
+                    vm.setStatsEnabled(false)
+                }) { Text(stringResource(R.string.stats_off_confirm), color = MaterialTheme.colorScheme.error) }
+            },
+            dismissButton = { TextButton(onClick = { confirmStatsOff = false }) { Text(stringResource(R.string.cancel)) } },
+        )
+    }
+    if (showSummaryTime) {
+        WeeklySummaryTimeDialog(
+            initialDay = ui.weeklySummaryDay,
+            initialMinute = ui.weeklySummaryMinute,
+            onConfirm = { day, minute ->
+                vm.setWeeklySummaryTime(day, minute)
+                showSummaryTime = false
+            },
+            onDismiss = { showSummaryTime = false },
+        )
+    }
     if (showResetTime) {
         ResetTimeDialog(
             initial = ui.pendingResetTime ?: ui.resetTime,
@@ -771,7 +869,7 @@ internal fun InfoDialog(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun InfoScaffold(title: String, onBack: () -> Unit, content: @Composable (PaddingValues) -> Unit) {
+internal fun InfoScaffold(title: String, onBack: () -> Unit, content: @Composable (PaddingValues) -> Unit) {
     Scaffold(
         topBar = {
             TopAppBar(
@@ -932,4 +1030,74 @@ fun LicenseTextScreen(onBack: () -> Unit) {
         }
         }
     }
+}
+
+/** Rules / groups whose time, name and blocks the stats never record (changing it needs the code). */
+@Composable
+private fun PrivateAppsDialog(choices: List<StatsOwnerChoice>, initial: Set<String>, onSave: (Set<String>) -> Unit, onDismiss: () -> Unit) {
+    var selected by rememberSaveable { mutableStateOf(initial.toList()) }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.settings_stats_private)) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(stringResource(R.string.settings_stats_private_body), style = MaterialTheme.typography.bodySmall)
+                if (choices.isEmpty()) Text(stringResource(R.string.settings_stats_private_empty), style = MaterialTheme.typography.bodyMedium)
+                for (c in choices) {
+                    val checked = c.owner in selected
+                    Row(
+                        Modifier.fillMaxWidth().toggleable(checked, role = Role.Checkbox) { selected = if (it) selected + c.owner else selected - c.owner },
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        Checkbox(checked = checked, onCheckedChange = null)
+                        Column {
+                            Text(c.name)
+                            if (c.isGroup) Text(stringResource(R.string.stats_kind_group), style = MaterialTheme.typography.bodySmall)
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = { TextButton(onClick = { onSave(selected.toSet()) }) { Text(stringResource(R.string.save)) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
+    )
+}
+
+/** Day and time of the weekly summary: weekday chips (in the locale's week order) and a time picker. */
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@Composable
+private fun WeeklySummaryTimeDialog(initialDay: Int, initialMinute: Int, onConfirm: (Int, Int) -> Unit, onDismiss: () -> Unit) {
+    val context = LocalContext.current
+    val locale = currentLocale()
+    var day by rememberSaveable { mutableIntStateOf(initialDay) }
+    val state = rememberTimePickerState(
+        initialHour = initialMinute / 60,
+        initialMinute = initialMinute % 60,
+        is24Hour = DateFormat.is24HourFormat(context),
+    )
+    val first = java.time.temporal.WeekFields.of(locale).firstDayOfWeek
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.settings_weekly_summary_time)) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    for (i in 0L until 7L) {
+                        val d = first.plus(i)
+                        FilterChip(
+                            selected = d.value == day,
+                            onClick = { day = d.value },
+                            label = { Text(d.getDisplayName(java.time.format.TextStyle.SHORT, locale)) },
+                        )
+                    }
+                }
+                TimePicker(state = state)
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = { onConfirm(day, state.hour * 60 + state.minute) }) { Text(stringResource(R.string.rule_dialog_save)) }
+        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
+    )
 }

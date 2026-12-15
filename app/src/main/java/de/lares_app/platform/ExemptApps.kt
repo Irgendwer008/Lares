@@ -25,6 +25,15 @@ class ExemptApps(private val context: Context) {
     /** Lares itself. */
     val ownPackage: String get() = context.packageName
 
+    /** Home screen apps (system ones and the chosen default) – the widgets refresh when one comes up. */
+    fun homePackages(): Set<String> = buildSet {
+        val pm = context.packageManager
+        val home = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
+        pm.queryIntentActivities(home, 0).mapTo(this) { it.activityInfo.packageName }
+        pm.resolveActivity(home, PackageManager.MATCH_DEFAULT_ONLY)?.activityInfo?.packageName?.let(::add)
+        remove("android") // the chooser
+    }
+
     fun packages(): Set<String> = buildSet {
         add(context.packageName)
         addAll(FIXED)

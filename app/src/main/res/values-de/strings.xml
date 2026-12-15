@@ -171,6 +171,8 @@
     <string name="rule_dialog_enabled">Regel aktiv</string>
     <string name="rule_dialog_hint">Lockern (entfernen, deaktivieren, Limit erhöhen) erfordert den Guardian-Code.</string>
     <string name="rule_dialog_hint_all">Jede Änderung an den Regeln erfordert den Guardian-Code.</string>
+    <string name="rule_private">Privat</string>
+    <string name="rule_private_desc">Wird in der Nutzungsstatistik und im Widget „Restzeit“ nicht mit Namen gezeigt (zählt weiter in den Summen). Das zu ändern erfordert den Guardian-Code.</string>
     <string name="rule_dialog_save">Speichern</string>
     <string name="rule_dialog_remove">Regel entfernen</string>
     <string name="limit_daily">Tägliches Zeitlimit</string>
@@ -287,6 +289,65 @@
     <string name="settings_locked_hint">Einstellungen zu lockern (ausschalten, den Modus für App-Sperren, den Guardian-Code, die Rücksetzzeit oder Benachrichtigungskanäle ändern) erfordert den Guardian-Code.</string>
     <string name="settings_guardian_code">Guardian-Code</string>
     <string name="settings_only_loosening_off">Aus: Jede Änderung an Regeln und Gruppen erfordert den Code.</string>
+    <string name="stats_title">Nutzungsstatistik</string>
+    <string name="settings_stats">Nutzungsstatistik</string>
+    <string name="settings_stats_desc">Zeichnet auf, wie viel Zeit auf deine Limits angerechnet wird und wie oft etwas gesperrt wurde.</string>
+    <string name="settings_stats_private">Private Apps</string>
+    <string name="settings_stats_private_none">Keine Regeln oder Gruppen ausgeblendet</string>
+    <string name="settings_stats_private_body">Die angehakten Regeln und Gruppen erscheinen nie mit Namen – weder in der Statistik noch im Widget „Restzeit“. Ihre Zeit wird trotzdem aufgezeichnet und zählt in den Summen; wieder abgehakt, erscheinen sie mit ihrer ganzen Zeit. Diese Liste zu ändern erfordert den Guardian-Code.</string>
+    <string name="settings_stats_private_empty">Noch keine Regeln oder Gruppen.</string>
+    <string name="settings_weekly_summary">Wochenübersicht für den Guardian</string>
+    <string name="settings_weekly_summary_desc">Einmal pro Woche bekommen die Benachrichtigungskanäle die Nutzungszeit der Woche und wie oft etwas gesperrt wurde.</string>
+    <string name="settings_weekly_summary_time">Tag und Uhrzeit der Übersicht</string>
+    <string name="settings_weekly_summary_time_value">%1$s, %2$s</string>
+    <string name="settings_weekly_summary_unavailable">Erfordert die Nutzungsstatistik und „Guardian benachrichtigen“.</string>
+    <string name="stats_off_title">Nutzungsstatistik ausschalten?</string>
+    <string name="stats_off_body">Der gesamte Nutzungsverlauf wird gelöscht. Das Ausschalten erfordert den Guardian-Code.</string>
+    <string name="stats_off_confirm">Ausschalten und löschen</string>
+    <string name="stats_this_week">Letzte 7 Tage</string>
+    <string name="stats_change_less">%1$d %% weniger als die 7 Tage davor</string>
+    <string name="stats_change_more">%1$d %% mehr als die 7 Tage davor</string>
+    <string name="stats_open">Nutzungsstatistik öffnen</string>
+    <string name="stats_duration_hm">%1$d Std. %2$d Min.</string>
+    <string name="stats_duration_m">%1$d Min.</string>
+    <string name="stats_range_week">7 Tage</string>
+    <string name="stats_range_month">30 Tage</string>
+    <string name="stats_range_all">Alles</string>
+    <string name="stats_average">Im Schnitt %1$s pro Tag</string>
+    <string name="stats_by_rule">Nach Regel und Gruppe</string>
+    <string name="stats_kind_app">App</string>
+    <string name="stats_kind_website">Website</string>
+    <string name="stats_kind_group">Gruppe</string>
+    <string name="stats_empty">Noch nichts aufgezeichnet.</string>
+    <string name="stats_legend_used">Erlaubte Zeit genutzt</string>
+    <string name="stats_legend_blocked">Sperrungen</string>
+    <string name="stats_legend_other">Weitere</string>
+    <string name="stats_legend_private">Privat</string>
+    <string name="stats_axis_percent">%1$d %%</string>
+    <string name="stats_share">%1$d %% der erlaubten Zeit</string>
+    <string name="stats_tap_hint">Tippe auf einen Balken, um zu sehen, aus welchen Regeln und Gruppen er besteht.</string>
+    <string name="stats_week_of">Woche ab %1$s</string>
+    <string name="stats_empty_day">Keine Zeit, die auf ein Limit oder einen Timer angerechnet wurde.</string>
+    <string name="widget_time_left_name">Lares – Restzeit</string>
+    <string name="widget_time_left_desc">Was von deinen Limits und Zeitplänen übrig ist</string>
+    <string name="widget_today_name">Lares – heute</string>
+    <string name="widget_today_desc">Zeit heute, Sperrungen und Schutzstatus</string>
+    <string name="widget_week_name">Lares – letzte 7 Tage</string>
+    <string name="widget_week_desc">Deine Nutzung der letzten 7 Tage als Balken</string>
+    <string name="widget_time_left_title">Restzeit</string>
+    <string name="widget_today_title">Heute</string>
+    <string name="widget_left">noch %1$s</string>
+    <string name="widget_used_up">Aufgebraucht</string>
+    <string name="widget_no_limits">Noch keine Limits oder Zeitpläne</string>
+    <string name="widget_stats_off">Nutzungsstatistik ist aus</string>
+    <string name="widget_status_protected">Geschützt</string>
+    <string name="widget_status_unlocked">Entsperrt · %1$d Min.</string>
+    <string name="widget_status_paused">Pausiert · %1$d Min.</string>
+    <string name="weekly_summary_title">Lares – Wochenübersicht</string>
+    <string name="weekly_change_less">%1$d %% weniger als in der Woche davor</string>
+    <string name="weekly_change_more">%1$d %% mehr als in der Woche davor</string>
+    <string name="weekly_change_none">noch keine Vorwoche zum Vergleich</string>
+    <string name="weekly_summary_text">Letzte 7 Tage: %1$s in eingeschränkten Apps und Websites (%2$s). %3$s</string>
     <string name="settings_only_loosening_on">Regeln hinzufügen und verschärfen geht ohne den Code (Zeitpläne immer mit).</string>
     <string name="settings_only_loosening">Nur Lockern erfordert den Code</string>
     <string name="settings_reset_time">Tageslimits beginnen neu um</string>
@@ -303,11 +364,17 @@
 
     <!-- Info -->
     <string name="about_title">Über Lares</string>
+    <string name="whats_new_title">Was ist neu</string>
+    <string name="whats_new_title_version">Neu in Lares %1$s</string>
+    <string name="whats_new_version">Version %1$s</string>
+    <string name="whats_new_ok">Alles klar</string>
+    <string name="whats_new_all">Alle Änderungen</string>
+    <string name="whats_new_summary">Die wichtigsten Neuerungen dieser Version</string>
     <string name="about_version">Version %1$s</string>
     <string name="about_body">Version %1$s\n\nLares sperrt die Apps und Websites, die du auswählst. Die Regeln zu ändern – vor allem sie zu lockern – erfordert einen Code, den nur dein Guardian kennt.\n\nFreie Software unter der GNU General Public License, Version 3 oder neuer.</string>
     <string name="privacy_title">Datenschutzerklärung</string>
     <string name="privacy_summary">Alles bleibt auf diesem Handy</string>
-    <string name="privacy_body">Lares arbeitet vollständig auf diesem Handy.\n\n• Kein Konto, keine Analyse, keine Werbung, kein Tracking, keine Absturzberichte.\n• Es werden keine Daten verkauft. Nichts wird an Dritte weitergegeben – außer an die Benachrichtigungsdienste, die du selbst einrichtest (siehe unten).\n• Deine Regeln, Nutzungszeiten, Einstellungen und ein Protokoll der Schutz-Ereignisse (z. B. „Uhrzeit verstellt“) werden nur auf diesem Handy gespeichert. Sie sind von Android-Backups und Geräteübertragungen ausgeschlossen.\n• Der Guardian-Code wird nur als geschützter Hash (Passwort) bzw. verschlüsselt mit einem Schlüssel gespeichert, der dieses Handy nie verlässt (Authenticator-App) – ein Authenticator-Code zusätzlich verschlüsselt mit dem Wiederherstellungscode, um ihn auf ein neues Handy mitzunehmen. Der Wiederherstellungscode wird nur als geschützter Hash gespeichert.\n• Lares schaltet das Android-Autofill aus, damit Passwort-Manager nie anbieten, den Guardian-Code zu speichern.\n• Wenn du die Bedienungshilfe oder den Nutzungszugriff einschaltest, nutzt Lares sie nur, um zu erkennen, welche App geöffnet ist – und, solange das Sperren von Websites eingeschaltet ist, die Adresse in der Adressleiste unterstützter Browser und, solange „Systemeinstellungen schützen“ eingeschaltet ist, ob eine Systemeinstellungsseite oder ein Deinstallationsdialog Lares betrifft (sonst nichts vom Bildschirm). Das wird auf dem Handy im Moment verarbeitet und weder gespeichert noch gesendet.\n• Die optionale Rolle als Geräteadministrator wird nur genutzt, um das Deinstallieren von Lares zu verhindern.\n• Lares verbindet sich nur mit dem Internet, um Guardian-Benachrichtigungen zu senden – und nur an die in den Einstellungen eingerichteten Dienste (Telegram, ntfy, E-Mail, Matrix oder ein Webhook). Ohne eingerichteten Kanal wird nichts gesendet. Eine Nachricht enthält nur den Benachrichtigungstext (z. B. „Schutz wurde deaktiviert“), dessen Zeitpunkt und das Handymodell; es gilt die Datenschutzerklärung des gewählten Dienstes. Tokens und Passwörter werden verschlüsselt auf dem Handy gespeichert.\n• Manche Links öffnen sich in deinem Browser, der sie lädt: die neutrale Lares-Seite, wenn eine Website gesperrt ist (bei GitHub Pages; es gilt die Datenschutzerklärung von GitHub), Herstellertipps, die Seiten der Browser-Erweiterung (Firefox-Add-ons, GitHub) und Seiten der Bibliotheken.\n• Exportierte Regeldateien enthalten Regeln, Gruppen und Zeitpläne – keine Tokens oder Nutzungsdaten. Wenn eingeschaltet, enthalten sie auch den Authenticator-Code, verschlüsselt mit dem Wiederherstellungscode (ohne ihn nutzlos); nie das Passwort.</string>
+    <string name="privacy_body">Lares arbeitet vollständig auf diesem Handy.\n\n• Kein Konto, keine Analyse, keine Werbung, kein Tracking, keine Absturzberichte.\n• Es werden keine Daten verkauft. Nichts wird an Dritte weitergegeben – außer an die Benachrichtigungsdienste, die du selbst einrichtest (siehe unten).\n• Deine Regeln, Nutzungszeiten, Einstellungen, der Nutzungsverlauf (wenn die Nutzungsstatistik an ist – bis zum Ausschalten, das ihn löscht) und ein Protokoll der Schutz-Ereignisse (z. B. „Uhrzeit verstellt“) werden nur auf diesem Handy gespeichert. Sie sind von Android-Backups und Geräteübertragungen ausgeschlossen.\n• Der Guardian-Code wird nur als geschützter Hash (Passwort) bzw. verschlüsselt mit einem Schlüssel gespeichert, der dieses Handy nie verlässt (Authenticator-App) – ein Authenticator-Code zusätzlich verschlüsselt mit dem Wiederherstellungscode, um ihn auf ein neues Handy mitzunehmen. Der Wiederherstellungscode wird nur als geschützter Hash gespeichert.\n• Lares schaltet das Android-Autofill aus, damit Passwort-Manager nie anbieten, den Guardian-Code zu speichern.\n• Wenn du die Bedienungshilfe oder den Nutzungszugriff einschaltest, nutzt Lares sie nur, um zu erkennen, welche App geöffnet ist – und, solange das Sperren von Websites eingeschaltet ist, die Adresse in der Adressleiste unterstützter Browser und, solange „Systemeinstellungen schützen“ eingeschaltet ist, ob eine Systemeinstellungsseite oder ein Deinstallationsdialog Lares betrifft (sonst nichts vom Bildschirm). Das wird auf dem Handy im Moment verarbeitet und weder gespeichert noch gesendet.\n• Die optionale Rolle als Geräteadministrator wird nur genutzt, um das Deinstallieren von Lares zu verhindern.\n• Lares verbindet sich nur mit dem Internet, um Guardian-Benachrichtigungen zu senden – und nur an die in den Einstellungen eingerichteten Dienste (Telegram, ntfy, E-Mail, Matrix oder ein Webhook). Ohne eingerichteten Kanal wird nichts gesendet. Eine Nachricht enthält nur den Benachrichtigungstext (z. B. „Schutz wurde deaktiviert“), dessen Zeitpunkt und das Handymodell – die optionale Wochenübersicht nur Summen (Zeit, Veränderung, Sperrungen), keine App-Namen; es gilt die Datenschutzerklärung des gewählten Dienstes. Tokens und Passwörter werden verschlüsselt auf dem Handy gespeichert.\n• Manche Links öffnen sich in deinem Browser, der sie lädt: die neutrale Lares-Seite, wenn eine Website gesperrt ist (bei GitHub Pages; es gilt die Datenschutzerklärung von GitHub), Herstellertipps, die Seiten der Browser-Erweiterung (Firefox-Add-ons, GitHub) und Seiten der Bibliotheken.\n• Exportierte Regeldateien enthalten Regeln, Gruppen und Zeitpläne – keine Tokens oder Nutzungsdaten. Wenn eingeschaltet, enthalten sie auch den Authenticator-Code, verschlüsselt mit dem Wiederherstellungscode (ohne ihn nutzlos); nie das Passwort.</string>
     <string name="license_title">Lizenz</string>
     <string name="license_summary">GNU GPL, Version 3 oder neuer</string>
     <string name="license_body">Lares ist freie Software: Du kannst sie unter den Bedingungen der GNU General Public License, wie von der Free Software Foundation veröffentlicht, weitergeben und/oder verändern, entweder gemäß Version 3 der Lizenz oder (nach deiner Wahl) jeder neueren Version.\n\nLares wird in der Hoffnung verbreitet, dass es nützlich ist, aber OHNE JEDE GEWÄHRLEISTUNG – sogar ohne die implizite Gewährleistung der MARKTREIFE oder der EIGNUNG FÜR EINEN BESTIMMTEN ZWECK. Details stehen in der GNU General Public License.\n\nRechtsverbindlich ist der englische Originaltext der Lizenz.</string>
@@ -556,5 +623,17 @@
     <plurals name="schedule_used_by">
         <item quantity="one">Von %1$d Regel oder Gruppe verwendet</item>
         <item quantity="other">Von %1$d Regeln oder Gruppen verwendet</item>
+    </plurals>
+    <plurals name="stats_blocked_today">
+        <item quantity="one">Heute einmal gesperrt</item>
+        <item quantity="other">Heute %d-mal gesperrt</item>
+    </plurals>
+    <plurals name="stats_blocked">
+        <item quantity="one">Einmal gesperrt</item>
+        <item quantity="other">%d-mal gesperrt</item>
+    </plurals>
+    <plurals name="settings_stats_private_count">
+        <item quantity="one">%d Regel oder Gruppe ausgeblendet</item>
+        <item quantity="other">%d Regeln oder Gruppen ausgeblendet</item>
     </plurals>
 </resources>

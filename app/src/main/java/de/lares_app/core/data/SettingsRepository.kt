@@ -47,6 +47,70 @@ class SettingsRepository(
         store.update { it.copy(settings = it.settings.copy(onlyLooseningNeedsCode = enabled)) }
     }
 
+    /**
+     * Usage stats on / off. Off deletes the history (the caller clears it), so it always needs the
+     * code; on is like a rule change (needs the code unless "only loosening needs the code").
+     */
+    suspend fun setStatsEnabled(enabled: Boolean) {
+        val current = store.current().settings
+        if (current.statsEnabled == enabled) return
+        if (enabled) gate.checkRuleChange(ChangeKind.TIGHTENING) else gate.check(ChangeKind.LOOSENING)
+        // Without stats there's nothing to summarize: the weekly summary goes off with them.
+        store.update { it.copy(settings = it.settings.copy(statsEnabled = enabled, weeklySummary = it.settings.weeklySummary && enabled)) }
+    }
+
+    /**
+     * "Private" rules / groups: still recorded in full, but never shown by name (stats page,
+     * "Time left" widget). Always needs the code – the list is the guardian's to keep.
+     */
+    suspend fun setStatsExcludedOwners(owners: Set<String>) {
+        val current = store.current().settings.statsExcludedOwners
+        if (current == owners) return
+        gate.check(ChangeKind.LOOSENING)
+        store.update { it.copy(settings = it.settings.copy(statsExcludedOwners = owners)) }
+    }
+
+    /** Marks one rule / group as private or not (from its dialog). */
+    suspend fun setStatsPrivate(owner: String, private: Boolean) {
+        val current = store.current().settings.statsExcludedOwners
+        setStatsExcludedOwners(if (private) current + owner else current - owner)
+    }
+
+    /** Weekly summary for the guardian: on is free, off needs the code (the guardian loses information). */
+    suspend fun setWeeklySummary(enabled: Boolean, nowMillis: Long) {
+        val current = store.current().settings
+        if (current.weeklySummary == enabled) return
+        gate.check(if (enabled) ChangeKind.TIGHTENING else ChangeKind.LOOSENING)
+        store.update {
+            it.copy(
+                settings = it.settings.copy(
+                    weeklySummary = enabled,
+                    // The first summary comes a week after switching it on.
+                    lastWeeklySummaryMillis = if (enabled) nowMillis else it.settings.lastWeeklySummaryMillis,
+                ),
+            )
+        }
+    }
+
+    /**
+     * Day and time of the weekly summary. Needs the code (it could postpone the next summary by
+     * almost a week); the next one comes at the new time, not right away.
+     */
+    suspend fun setWeeklySummaryTime(day: Int, minute: Int, nowMillis: Long) {
+        require(day in 1..7 && minute in 0 until 24 * 60)
+        val current = store.current().settings
+        if (current.weeklySummaryDay == day && current.weeklySummaryMinute == minute) return
+        gate.check(ChangeKind.LOOSENING)
+        store.update {
+            it.copy(settings = it.settings.copy(weeklySummaryDay = day, weeklySummaryMinute = minute, lastWeeklySummaryMillis = nowMillis))
+        }
+    }
+
+    /** A weekly summary was sent. */
+    suspend fun weeklySummarySent(atMillis: Long) {
+        store.update { it.copy(settings = it.settings.copy(lastWeeklySummaryMillis = atMillis)) }
+    }
+
     suspend fun setExportIncludesTotp(enabled: Boolean) {
         store.update { it.copy(settings = it.settings.copy(exportIncludesTotp = enabled)) }
     }

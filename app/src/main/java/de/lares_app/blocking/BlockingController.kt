@@ -34,6 +34,7 @@ import de.lares_app.platform.InstalledBrowsers
 import de.lares_app.platform.LimitNotifier
 import de.lares_app.platform.ProtectionMonitor
 import de.lares_app.platform.UsageRepository
+import de.lares_app.widget.WidgetRefresher
 import java.time.Instant
 import java.time.LocalDateTime
 import java.time.ZoneId
@@ -115,6 +116,7 @@ class BlockingController(
     private val monitor: ProtectionMonitor,
     private val unlockManager: UnlockManager,
     private val clock: Clock,
+    private val widgets: WidgetRefresher,
 ) {
     private var scope: CoroutineScope? = null
     private val hosts = ConcurrentHashMap<BlockingMode, BlockingHost>()
@@ -140,6 +142,9 @@ class BlockingController(
     @Volatile private var state: AppState = AppState()
 
     @Volatile private var exempt: Set<String> = emptySet()
+
+    /** Home screens: coming back to one refreshes the widgets (they're usually looked at there). */
+    @Volatile private var homeApps: Set<String> = emptySet()
 
     @Volatile private var installedBrowsers: Set<String> = emptySet()
 
@@ -195,6 +200,7 @@ class BlockingController(
         val s = CoroutineScope(SupervisorJob() + dispatcher)
         scope = s
         exempt = exemptApps.packages()
+        homeApps = exemptApps.homePackages()
         installedBrowsers = browsers.packages()
         s.launch {
             // Schedules in the same combine: nothing is evaluated before they're loaded (a rule
@@ -211,6 +217,7 @@ class BlockingController(
                     url = null
                 }
                 evaluate(countMillis = 0) // rules / pause may have changed
+                widgets.refresh() // rules, schedules, pause, unlock … show at once
             }
         }
         lastTickElapsed = clock.elapsedMillis()
@@ -247,6 +254,8 @@ class BlockingController(
         visibleApps = emptySet()
         if (url?.first != packageName) url = null
         scope?.launch { evaluate(countMillis = 0) }
+        // Back on the home screen: save the latest counts, then redraw the widgets.
+        if (packageName in homeApps) widgets.refresh { usage.flush() }
     }
 
     /** Apps with a visible window right now (from the accessibility service's window list). */
@@ -271,6 +280,7 @@ class BlockingController(
     /** Installed apps changed (new launcher, keyboard, browser …). */
     fun refreshExemptApps() {
         exempt = exemptApps.packages()
+        homeApps = exemptApps.homePackages()
         installedBrowsers = browsers.packages()
     }
 
@@ -310,6 +320,8 @@ class BlockingController(
         updateProtecting()
         if (ticks % PERMISSION_CHECK_TICKS == 0L) monitor.checkPermissions()
         if (protecting && screenOn && ticks % HEARTBEAT_TICKS == 0L) monitor.beat()
+        // Home screen widgets: time left / today / week – once a minute while the screen is on.
+        if (screenOn && ticks % HEARTBEAT_TICKS == 0L) widgets.refresh()
         // The neutral page had its time to load: if the blocked page is still shown, apply it now.
         ignoredUrl?.let { (_, until) ->
             if (clock.elapsedMillis() > until) {
@@ -322,7 +334,10 @@ class BlockingController(
         // Cap the step so a stalled timer (device asleep) doesn't count minutes at once.
         val step = (now - lastTickElapsed).coerceIn(0, MAX_STEP_MILLIS)
         lastTickElapsed = now
-        if (usage.refreshPeriod()) warnings.reset().forEach(notifier::cancel)
+        if (usage.refreshPeriod()) {
+            warnings.reset().forEach(notifier::cancel)
+            widgets.refresh() // daily reset
+        }
         evaluate(countMillis = if (screenOn) step else 0)
     }
 
@@ -536,6 +551,8 @@ class BlockingController(
         val now = clock.elapsedMillis()
         lastBlocked?.let { (p, at) -> if (p == pkg && now - at < BLOCK_DEBOUNCE_MILLIS) return }
         lastBlocked = pkg to now
+        usage.recordBlock() // stats: how often something was blocked
+        widgets.refresh { usage.flush() }
         val websiteRule = rules.firstOrNull { it.id == decision.ruleId }?.takeIf { it.type == RuleType.WEBSITE }
         // The rule as enforced (in a group: the group's schedule).
         val fromSchedule = decision.reason == BlockReason.SCHEDULE ||

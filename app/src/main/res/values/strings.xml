@@ -178,6 +178,8 @@
     <string name="rule_dialog_enabled">Rule active</string>
     <string name="rule_dialog_hint">Loosening (removing, deactivating, raising the limit) needs the guardian code.</string>
     <string name="rule_dialog_hint_all">Every change to the rules needs the guardian code.</string>
+    <string name="rule_private">Private</string>
+    <string name="rule_private_desc">Not shown by name in the usage stats and the “Time left” widget (still counted in the totals). Changing this needs the guardian code.</string>
     <string name="rule_dialog_save">Save</string>
     <string name="rule_dialog_remove">Remove rule</string>
     <string name="limit_daily">Daily time limit</string>
@@ -302,6 +304,65 @@
     <string name="settings_locked_hint">Loosening settings (switching off, changing the app blocking mode, the guardian code, reset time or notification channels) needs the guardian code.</string>
     <string name="settings_guardian_code">Guardian code</string>
     <string name="settings_only_loosening_off">Off: every change to rules and groups needs the code.</string>
+    <string name="stats_title">Usage stats</string>
+    <string name="settings_stats">Usage stats</string>
+    <string name="settings_stats_desc">Records how much time counts toward your limits and how often something was blocked.</string>
+    <string name="settings_stats_private">Private apps</string>
+    <string name="settings_stats_private_none">No rules or groups are hidden</string>
+    <string name="settings_stats_private_body">The ticked rules and groups never appear by name – not on the stats page and not in the “Time left” widget. Their time is still recorded and counts in the totals; unticked again, they show up with all their time. Changing this list needs the guardian code.</string>
+    <string name="settings_stats_private_empty">No rules or groups yet.</string>
+    <string name="settings_weekly_summary">Weekly summary for the guardian</string>
+    <string name="settings_weekly_summary_desc">Once a week, the notification channels get the week’s usage time and how often something was blocked.</string>
+    <string name="settings_weekly_summary_time">Day and time of the summary</string>
+    <string name="settings_weekly_summary_time_value">%1$s, %2$s</string>
+    <string name="settings_weekly_summary_unavailable">Needs usage stats and “Notify guardian”.</string>
+    <string name="stats_off_title">Turn off usage stats?</string>
+    <string name="stats_off_body">The whole usage history is deleted. Turning stats off needs the guardian code.</string>
+    <string name="stats_off_confirm">Turn off and delete</string>
+    <string name="stats_this_week">Last 7 days</string>
+    <string name="stats_change_less">%1$d %% less than the 7 days before</string>
+    <string name="stats_change_more">%1$d %% more than the 7 days before</string>
+    <string name="stats_open">Open usage stats</string>
+    <string name="stats_duration_hm">%1$d h %2$d min</string>
+    <string name="stats_duration_m">%1$d min</string>
+    <string name="stats_range_week">7 days</string>
+    <string name="stats_range_month">30 days</string>
+    <string name="stats_range_all">All</string>
+    <string name="stats_average">On average %1$s per day</string>
+    <string name="stats_by_rule">By rule and group</string>
+    <string name="stats_kind_app">App</string>
+    <string name="stats_kind_website">Website</string>
+    <string name="stats_kind_group">Group</string>
+    <string name="stats_empty">Nothing recorded yet.</string>
+    <string name="stats_legend_used">Allowed time used</string>
+    <string name="stats_legend_blocked">Times blocked</string>
+    <string name="stats_legend_other">Other</string>
+    <string name="stats_legend_private">Private</string>
+    <string name="stats_axis_percent">%1$d %%</string>
+    <string name="stats_share">%1$d %% of the allowed time</string>
+    <string name="stats_tap_hint">Tap a bar to see which rules and groups it is made of.</string>
+    <string name="stats_week_of">Week of %1$s</string>
+    <string name="stats_empty_day">Nothing counted toward a limit or timer.</string>
+    <string name="widget_time_left_name">Lares – time left</string>
+    <string name="widget_time_left_desc">What’s left of your limits and schedules</string>
+    <string name="widget_today_name">Lares – today</string>
+    <string name="widget_today_desc">Time today, times blocked and protection status</string>
+    <string name="widget_week_name">Lares – last 7 days</string>
+    <string name="widget_week_desc">Your usage of the last 7 days as bars</string>
+    <string name="widget_time_left_title">Time left</string>
+    <string name="widget_today_title">Today</string>
+    <string name="widget_left">%1$s left</string>
+    <string name="widget_used_up">Used up</string>
+    <string name="widget_no_limits">No limits or schedules yet</string>
+    <string name="widget_stats_off">Usage stats are off</string>
+    <string name="widget_status_protected">Protected</string>
+    <string name="widget_status_unlocked">Unlocked · %1$d min</string>
+    <string name="widget_status_paused">Paused · %1$d min</string>
+    <string name="weekly_summary_title">Lares – weekly summary</string>
+    <string name="weekly_change_less">%1$d %% less than the week before</string>
+    <string name="weekly_change_more">%1$d %% more than the week before</string>
+    <string name="weekly_change_none">no week before to compare</string>
+    <string name="weekly_summary_text">Last 7 days: %1$s in restricted apps and websites (%2$s). %3$s</string>
     <string name="settings_only_loosening_on">Adding rules and making them stricter is possible without the code (schedules always need it).</string>
     <string name="settings_only_loosening">Only loosening needs the code</string>
     <string name="settings_reset_time">Daily limits reset at</string>
@@ -319,12 +380,18 @@
 
     <!-- Info -->
     <string name="about_title">About Lares</string>
+    <string name="whats_new_title">What’s new</string>
+    <string name="whats_new_title_version">What’s new in Lares %1$s</string>
+    <string name="whats_new_version">Version %1$s</string>
+    <string name="whats_new_ok">Got it</string>
+    <string name="whats_new_all">All changes</string>
+    <string name="whats_new_summary">The highlights of this version</string>
     <!-- %1$s = version, e.g. "1.0.0" -->
     <string name="about_version">Version %1$s</string>
     <string name="about_body">Version %1$s\n\nLares blocks the apps and websites you choose. Changing the rules – above all loosening them – needs a code that only your guardian knows.\n\nFree software under the GNU General Public License, version 3 or later.</string>
     <string name="privacy_title">Privacy policy</string>
     <string name="privacy_summary">Everything stays on this phone</string>
-    <string name="privacy_body">Lares works entirely on this phone.\n\n• No account, no analytics, no advertising, no tracking, no crash reporting.\n• No data is sold. Nothing is shared with third parties – except the notification services you set up yourself (see below).\n• Your rules, usage times, settings and a log of protection events (e.g. “clock changed”) are stored only on this phone. They are excluded from Android backups and device transfers.\n• The guardian code is stored only as a protected hash (password) or encrypted with a key that never leaves this phone (authenticator app) – an authenticator code additionally encrypted with the recovery code, for moving it to a new phone. The recovery code is stored only as a protected hash.\n• Lares turns off Android autofill, so password managers never offer to save the guardian code.\n• If you turn on the Accessibility service or usage access, Lares uses it only to detect which app is open – and, while website blocking is on, the address in the address bar of supported browsers and, while “Guard system settings” is on, whether a system settings page or uninstall dialog is about Lares (nothing else of the screen). This is processed on the phone in the moment and neither stored nor sent.\n• The optional device administrator role is only used to prevent uninstalling Lares.\n• Lares connects to the internet only to send guardian notifications – and only to the services set up in the settings (Telegram, ntfy, email, Matrix or a webhook). Nothing is sent unless such a channel is set up. A message contains only the notification text (e.g. “protection was disabled”), its time and the phone model; the chosen service’s own privacy policy applies. Tokens and passwords are stored encrypted on the phone.\n• Some links open in your browser, which loads them: Lares’ neutral page shown when a website is blocked (hosted on GitHub Pages; GitHub’s privacy policy applies), manufacturer tips, the browser extension’s pages (Firefox add-ons, GitHub) and library pages.\n• Exported rule files contain rules, groups and schedules – no tokens or usage data. If switched on, they also contain the authenticator code, encrypted with the recovery code (useless without it); never the password.</string>
+    <string name="privacy_body">Lares works entirely on this phone.\n\n• No account, no analytics, no advertising, no tracking, no crash reporting.\n• No data is sold. Nothing is shared with third parties – except the notification services you set up yourself (see below).\n• Your rules, usage times, settings, the usage history (if usage stats are on – kept until you switch them off, which deletes it) and a log of protection events (e.g. “clock changed”) are stored only on this phone. They are excluded from Android backups and device transfers.\n• The guardian code is stored only as a protected hash (password) or encrypted with a key that never leaves this phone (authenticator app) – an authenticator code additionally encrypted with the recovery code, for moving it to a new phone. The recovery code is stored only as a protected hash.\n• Lares turns off Android autofill, so password managers never offer to save the guardian code.\n• If you turn on the Accessibility service or usage access, Lares uses it only to detect which app is open – and, while website blocking is on, the address in the address bar of supported browsers and, while “Guard system settings” is on, whether a system settings page or uninstall dialog is about Lares (nothing else of the screen). This is processed on the phone in the moment and neither stored nor sent.\n• The optional device administrator role is only used to prevent uninstalling Lares.\n• Lares connects to the internet only to send guardian notifications – and only to the services set up in the settings (Telegram, ntfy, email, Matrix or a webhook). Nothing is sent unless such a channel is set up. A message contains only the notification text (e.g. “protection was disabled”), its time and the phone model – the optional weekly summary only totals (time, change, times blocked), no app names; the chosen service’s own privacy policy applies. Tokens and passwords are stored encrypted on the phone.\n• Some links open in your browser, which loads them: Lares’ neutral page shown when a website is blocked (hosted on GitHub Pages; GitHub’s privacy policy applies), manufacturer tips, the browser extension’s pages (Firefox add-ons, GitHub) and library pages.\n• Exported rule files contain rules, groups and schedules – no tokens or usage data. If switched on, they also contain the authenticator code, encrypted with the recovery code (useless without it); never the password.</string>
     <string name="license_title">License</string>
     <string name="license_summary">GNU GPL, version 3 or later</string>
     <string name="license_body">Lares is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.\n\nLares is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.</string>
@@ -587,5 +654,17 @@
     <plurals name="schedule_used_by">
         <item quantity="one">Used by %1$d rule or group</item>
         <item quantity="other">Used by %1$d rules or groups</item>
+    </plurals>
+    <plurals name="stats_blocked_today">
+        <item quantity="one">Blocked once today</item>
+        <item quantity="other">Blocked %d times today</item>
+    </plurals>
+    <plurals name="stats_blocked">
+        <item quantity="one">Blocked once</item>
+        <item quantity="other">Blocked %d times</item>
+    </plurals>
+    <plurals name="settings_stats_private_count">
+        <item quantity="one">%d rule or group is hidden</item>
+        <item quantity="other">%d rules or groups are hidden</item>
     </plurals>
 </resources>

@@ -14,6 +14,8 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import de.lares_app.R
 import de.lares_app.core.blocking.UsageSnapshot
+import de.lares_app.core.data.GroupStore
+import de.lares_app.core.data.RuleStore
 import de.lares_app.core.data.ScheduleRepository
 import de.lares_app.core.policy.PolicyEngine
 import de.lares_app.core.policy.Schedule
@@ -56,7 +58,10 @@ import de.lares_app.platform.ExemptApps
 import de.lares_app.platform.InstalledApp
 import de.lares_app.platform.LimitNotifier
 import de.lares_app.platform.PermissionStatus
+import de.lares_app.platform.StatsRepository
 import de.lares_app.platform.UsageRepository
+import de.lares_app.platform.WhatsNew
+import de.lares_app.platform.WhatsNewEntry
 import java.time.Instant
 import java.time.LocalDateTime
 import java.time.ZoneId
@@ -144,7 +149,11 @@ enum class PasswordError { TOO_SHORT, MISMATCH }
 /** Number of tutorial pages in the first setup. */
 const val TUTORIAL_PAGES = 4
 
-data class SetupProtections(val websiteBlocking: Boolean = false, val protections: Set<Protection> = emptySet())
+data class SetupProtections(
+    val websiteBlocking: Boolean = false,
+    val protections: Set<Protection> = emptySet(),
+    val statsEnabled: Boolean = true,
+)
 
 @HiltViewModel
 class SetupViewModel @Inject constructor(
@@ -152,6 +161,8 @@ class SetupViewModel @Inject constructor(
     private val settings: SettingsRepository,
     private val rules: RuleRepository,
     private val stateStore: StateStore,
+    private val usage: UsageRepository,
+    private val whatsNew: WhatsNew,
 ) : ViewModel() {
     /** Message after "Restore from export" (string resource), shown on the code page. */
     private val _restoreMessage = MutableStateFlow<Int?>(null)
@@ -239,7 +250,7 @@ class SetupViewModel @Inject constructor(
     val blockingMode: StateFlow<BlockingMode?> = settingsState.map { it.blockingMode }.stateIn(viewModelScope, WhileSubscribed, null)
 
     /** Website blocking and protections, switchable on the blocking-mode page. */
-    val protections: StateFlow<SetupProtections> = settingsState.map { SetupProtections(it.websiteBlocking, it.protections) }
+    val protections: StateFlow<SetupProtections> = settingsState.map { SetupProtections(it.websiteBlocking, it.protections, it.statsEnabled) }
         .stateIn(viewModelScope, WhileSubscribed, SetupProtections())
 
     /**
@@ -252,6 +263,14 @@ class SetupViewModel @Inject constructor(
 
     fun setWebsiteBlocking(enabled: Boolean) {
         viewModelScope.launch { runCatching { settings.setWebsiteBlocking(enabled) } }
+    }
+
+    /** Usage stats (free during the first setup, like everything on this page). */
+    fun setStatsEnabled(enabled: Boolean) {
+        viewModelScope.launch {
+            runCatching { settings.setStatsEnabled(enabled) }
+            if (!enabled) usage.clearStats()
+        }
     }
 
     fun setProtection(protection: Protection, enabled: Boolean) {
@@ -338,9 +357,10 @@ class SetupViewModel @Inject constructor(
         }
     }
 
-    /** "All set" closed: on to the main screen. */
+    /** "All set" closed: on to the main screen (a fresh install has nothing "new" to show). */
     fun closeDone() = work {
         finished = true
+        whatsNew.markSeen()
         settings.setFinishInfoPending(false)
     }
 
@@ -382,7 +402,7 @@ data class GroupItem(val group: RuleGroup, val members: List<RuleItem>, val used
 data class ScheduleStatus(val mode: WindowMode, val until: LocalDateTime?, val usedMillis: Long = 0, val budgetMinutes: Int = 0)
 
 /** @param owner [PolicyEngine.ownerKey]; @param periodUsed the owner's "outside" time this period. */
-private fun scheduleStatus(
+internal fun scheduleStatus(
     scheduleId: Long?,
     owner: String,
     periodUsed: Long,
@@ -429,6 +449,10 @@ data class HomeContent(
     val websiteHint: Boolean = false,
     /** Every rule change needs the code (default since 1.2), not only loosening ones. */
     val everyChangeNeedsCode: Boolean = true,
+    /** Usage stats are on (then rules / groups can be marked private in their dialogs). */
+    val statsEnabled: Boolean = false,
+    /** "Private" rules / groups, not recorded in the stats. */
+    val statsExcludedOwners: Set<String> = emptySet(),
 ) {
     val isEmpty: Boolean get() = groups.isEmpty() && standalone.isEmpty()
 }
@@ -453,8 +477,33 @@ class HomeViewModel @Inject constructor(
     private val blocking: BlockingController,
     private val settings: SettingsRepository,
     scheduleRepository: ScheduleRepository,
+    statsRepository: StatsRepository,
+    private val whatsNew: WhatsNew,
+    ruleStore: RuleStore,
+    groupStore: GroupStore,
 ) : ViewModel() {
     private val permissionRefresh = MutableStateFlow(0)
+
+    private val _whatsNew = MutableStateFlow<List<WhatsNewEntry>>(emptyList())
+
+    /** "What's new" after an update (empty: nothing to show). */
+    val whatsNewEntries: StateFlow<List<WhatsNewEntry>> = _whatsNew
+
+    fun dismissWhatsNew() {
+        _whatsNew.value = emptyList()
+        viewModelScope.launch { whatsNew.markSeen() }
+    }
+
+    /** The stats card (null while stats are off or loading). */
+    val stats: StateFlow<StatsCard?> = statsCardFlow(
+        store.state.map { it.settings.statsEnabled },
+        store.state.map { it.settings.statsExcludedOwners },
+        combine(ruleStore.rules, groupStore.groups, ::disabledOwners),
+        usage,
+        statsRepository,
+        catalog,
+    )
+        .stateIn(viewModelScope, WhileSubscribed, null)
 
     /** For the "Schedule" mode and the schedule status of rules / groups (null while loading). */
     val schedules: StateFlow<List<Schedule>?> = scheduleRepository.schedules.stateIn(viewModelScope, WhileSubscribed, null)
@@ -490,6 +539,10 @@ class HomeViewModel @Inject constructor(
 
     fun dismissWebsiteHint() {
         viewModelScope.launch { settings.dismissWebsiteHint() }
+    }
+
+    init {
+        viewModelScope.launch { _whatsNew.value = whatsNew.pending() }
     }
 
     init {
@@ -544,6 +597,8 @@ class HomeViewModel @Inject constructor(
             websiteHint = state.settings.setupComplete && !state.settings.websiteHintDismissed &&
                 WebsiteBlockingState.of(state.settings) != WebsiteBlockingState.ON,
             everyChangeNeedsCode = !state.settings.onlyLooseningNeedsCode,
+            statsEnabled = state.settings.statsEnabled,
+            statsExcludedOwners = state.settings.statsExcludedOwners,
         )
     }.stateIn(viewModelScope, WhileSubscribed, HomeContent())
 
@@ -567,6 +622,9 @@ class HomeViewModel @Inject constructor(
 
     /** Limit and on/off in one change, so neither overwrites the other (and one policy check covers both). */
     fun updateRule(id: Long, limitMinutes: Int?, enabled: Boolean, scheduleId: Long?) = guarded { rules.updateRule(id, limitMinutes, enabled, scheduleId) }
+
+    /** Private = not shown by name in the stats / "Time left" widget (always needs the code). */
+    fun setPrivate(owner: String, private: Boolean) = guarded { settings.setStatsPrivate(owner, private) }
 
     fun setEnabled(id: Long, enabled: Boolean) = guarded { rules.setEnabled(id, enabled) }
 
@@ -763,6 +821,11 @@ data class SettingsUi(
     val totpTransfer: TotpTransferState = TotpTransferState.NOT_TOTP,
     val exportIncludesTotp: Boolean = true,
     val onlyLooseningNeedsCode: Boolean = false,
+    val statsEnabled: Boolean = true,
+    val weeklySummary: Boolean = false,
+    val weeklySummaryDay: Int = 7,
+    val weeklySummaryMinute: Int = 18 * 60,
+    val statsExcludedOwners: Set<String> = emptySet(),
 )
 
 /** Can the authenticator code go into the rules export? */
@@ -787,7 +850,13 @@ sealed interface SettingsEvent {
 
     /** @param totpPackage the file also contains an authenticator code (offered to take over). */
     data class Imported(val result: ImportResult?, val totpPackage: String? = null) : SettingsEvent
+
+    /** The list of "private" rules / groups (not recorded in the stats) is only shown while unlocked. */
+    data object OpenPrivateApps : SettingsEvent
 }
+
+/** A rule (outside a group) or group that can be kept out of the stats. */
+data class StatsOwnerChoice(val owner: String, val name: String, val isGroup: Boolean)
 
 @HiltViewModel
 class SettingsViewModel @Inject constructor(
@@ -796,9 +865,12 @@ class SettingsViewModel @Inject constructor(
     private val unlock: UnlockManager,
     private val rules: RuleRepository,
     private val notifier: LimitNotifier,
-    clock: Clock,
+    private val clock: Clock,
     savedState: SavedStateHandle,
     private val scheduleRepository: ScheduleRepository,
+    private val usage: UsageRepository,
+    private val catalog: AppCatalog,
+    private val whatsNew: WhatsNew,
 ) : ViewModel() {
     /** Setting to scroll to and highlight (navigation argument), fixed for the lifetime of this screen. */
     val highlight: SettingsHighlight? = savedState.get<String>(ARG_HIGHLIGHT)
@@ -839,6 +911,11 @@ class SettingsViewModel @Inject constructor(
             },
             exportIncludesTotp = s.settings.exportIncludesTotp,
             onlyLooseningNeedsCode = s.settings.onlyLooseningNeedsCode,
+            statsEnabled = s.settings.statsEnabled,
+            weeklySummary = s.settings.weeklySummary,
+            weeklySummaryDay = s.settings.weeklySummaryDay,
+            weeklySummaryMinute = s.settings.weeklySummaryMinute,
+            statsExcludedOwners = s.settings.statsExcludedOwners,
             theme = s.settings.theme,
         )
     }.stateIn(viewModelScope, WhileSubscribed, SettingsUi())
@@ -916,6 +993,36 @@ class SettingsViewModel @Inject constructor(
     fun setExportIncludesTotp(enabled: Boolean) = guarded { settings.setExportIncludesTotp(enabled) }
 
     fun setOnlyLooseningNeedsCode(enabled: Boolean) = guarded { settings.setOnlyLooseningNeedsCode(enabled) }
+
+    /** Off deletes the stats history (after the code check). */
+    fun setStatsEnabled(enabled: Boolean) = guarded {
+        settings.setStatsEnabled(enabled)
+        if (!enabled) usage.clearStats()
+    }
+
+    fun setWeeklySummary(enabled: Boolean) = guarded { settings.setWeeklySummary(enabled, clock.wallMillis()) }
+
+    fun setWeeklySummaryTime(day: Int, minute: Int) = guarded { settings.setWeeklySummaryTime(day, minute, clock.wallMillis()) }
+
+    /** Groups and rules outside groups – what the stats record (for the "private" list). */
+    val statsOwnerChoices: StateFlow<List<StatsOwnerChoice>> = combine(rules.rules, rules.groups) { r, g ->
+        val groupIds = g.map { it.id }.toSet()
+        g.sortedBy { it.name.lowercase() }.map { StatsOwnerChoice(PolicyEngine.ownerKey(0, it.id), it.name, isGroup = true) } +
+            r.filter { it.groupId == null || it.groupId !in groupIds }
+                .map { StatsOwnerChoice(PolicyEngine.ownerKey(it.id, null), if (it.type == RuleType.APP) catalog.describeOrFallback(it.target).label else it.target, isGroup = false) }
+                .sortedBy { it.name.lowercase() }
+    }.stateIn(viewModelScope, WhileSubscribed, emptyList())
+
+    fun openPrivateApps() {
+        viewModelScope.launch {
+            _events.tryEmit(if (unlock.isUnlocked()) SettingsEvent.OpenPrivateApps else SettingsEvent.NeedsCode)
+        }
+    }
+
+    fun setStatsExcludedOwners(owners: Set<String>) = guarded { settings.setStatsExcludedOwners(owners) }
+
+    /** Settings → "What's new": the newest release notes. */
+    fun latestWhatsNew(): WhatsNewEntry? = whatsNew.latest()
 
     fun import(read: suspend () -> String?) {
         viewModelScope.launch {

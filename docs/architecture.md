@@ -49,6 +49,12 @@ Single `app` module:
   usage period (a window across the reset keeps its budget), removed two days after the window.
 - `UsageEntity(ruleId, periodStart, foregroundMillis)`, `GroupUsageEntity(groupId, periodStart,
   foregroundMillis)` – keyed by usage period start (see `ResetSchedule`).
+- `StatsDayEntity(dayStartMillis, usedMillis, blocks, allowedMillis)` (allowed time of the day from
+  the limits / timers, `Allowance`), `StatsOwnerEntity(dayStartMillis, owner, kind,
+  label, usedMillis)` (schema 3) – usage stats per stats day (= usage period): counted time,
+  block screens shown, time per rule / group with its name then. Recorded by `UsageRepository`
+  (`DayStats`, flushed with the usage), read by `StatsRepository`; kept until stats are switched
+  off (`AppSettings.statsEnabled`), which deletes them.
 - `TamperEvent(id, type, timestamp, details, delivered)`
 - `AppState` (DataStore): `AppSettings` (setup complete, blocking mode, website blocking,
   protections, reset time + pending change, `AlertChannelConfig` list, countdown / warning
@@ -150,6 +156,11 @@ columns).
   on, returned via `revokeSelfPermissionOnKill` when all are off.
 
 `ui`
+- Usage stats: card on the main screen (`StatsCardView`, last 7 days), stats page (`StatsScreen`);
+  the guardian's weekly summary (`WeeklySummary`, sent by `ProtectionCheckWorker` when due).
+- Widgets (`widget/LaresWidgets.kt`, Jetpack Glance): "Time left", "Today", "Last 7 days";
+  `WidgetData.load` reads everything once per update, `WidgetRefresher` updates them about once a
+  minute from `BlockingController` while the screen is on and when leaving Lares.
 - Wide screens (tablets, landscape): the main screen puts the info boxes in a left column from
   840 dp (group cards in two columns from 1200 dp; 600–840 dp: info boxes as tiles); the schedule
   editor puts name / "outside" next to the full-height calendar from 600 dp; template and app lists

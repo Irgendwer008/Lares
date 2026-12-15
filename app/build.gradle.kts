@@ -1,7 +1,10 @@
 import org.gradle.api.DefaultTask
+import org.gradle.api.file.ConfigurableFileCollection
 import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.file.RegularFileProperty
 import org.gradle.api.tasks.InputFile
+import org.gradle.api.tasks.InputFiles
+import org.gradle.api.tasks.Internal
 import org.gradle.api.tasks.OutputDirectory
 import org.gradle.api.tasks.PathSensitive
 import org.gradle.api.tasks.PathSensitivity
@@ -13,8 +16,8 @@ import java.util.Properties
  * so it always grows with the name. Both are written out as literals (F-Droid's update check reads
  * them from this file); the build fails if they don't match. See docs/distribution.md.
  */
-val appVersion = "1.2.0"
-val appVersionCode = 10200
+val appVersion = "1.3.0"
+val appVersionCode = 10300
 appVersion.split('.').map(String::toInt).let { (major, minor, patch) ->
     require(minor < 100 && patch < 100) { "minor / patch must stay below 100" }
     require(appVersionCode == major * 10_000 + minor * 100 + patch) { "appVersionCode doesn't match appVersion" }
@@ -140,6 +143,9 @@ dependencies {
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.navigation.compose)
 
+    // Home screen widgets (time left, today, last 7 days).
+    implementation(libs.androidx.glance.appwidget)
+    implementation(libs.androidx.glance.material3)
     implementation(libs.androidx.room.runtime) // coroutine support is part of room-runtime since 2.7
     ksp(libs.androidx.room.compiler)
     implementation(libs.androidx.datastore)
@@ -181,9 +187,43 @@ val licenseRes = tasks.register<LicenseResTask>("generateLicenseRes") {
     licenseFile.set(rootProject.layout.projectDirectory.file("LICENSE"))
 }
 
+/**
+ * Puts the store "What's new" texts (`fastlane/metadata/android/<locale>/changelogs/<versionCode>.txt`)
+ * into the app's assets as `whatsnew/<locale>/<versionCode>.txt`, for the "What's new" dialog after
+ * an update – the release notes are written once, for the stores and the app.
+ */
+abstract class WhatsNewAssetsTask : DefaultTask() {
+    @get:InputFiles
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val changelogs: ConfigurableFileCollection
+
+    @get:Internal
+    abstract val metadataDir: DirectoryProperty
+
+    @get:OutputDirectory
+    abstract val outputDir: DirectoryProperty
+
+    @TaskAction
+    fun copy() {
+        val out = outputDir.get().dir("whatsnew").asFile.apply { deleteRecursively(); mkdirs() }
+        val base = metadataDir.get().asFile
+        changelogs.files.forEach { file ->
+            val locale = file.relativeTo(base).invariantSeparatorsPath.substringBefore('/')
+            file.copyTo(out.resolve("$locale/${file.name}"), overwrite = true)
+        }
+    }
+}
+
+val whatsNewAssets = tasks.register<WhatsNewAssetsTask>("generateWhatsNewAssets") {
+    val metadata = rootProject.layout.projectDirectory.dir("fastlane/metadata/android")
+    metadataDir.set(metadata)
+    changelogs.from(metadata.asFileTree.matching { include("*/changelogs/*.txt") })
+}
+
 androidComponents {
     onVariants { variant ->
         variant.sources.res?.addGeneratedSourceDirectory(licenseRes, LicenseResTask::outputDir)
+        variant.sources.assets?.addGeneratedSourceDirectory(whatsNewAssets, WhatsNewAssetsTask::outputDir)
     }
 }
 

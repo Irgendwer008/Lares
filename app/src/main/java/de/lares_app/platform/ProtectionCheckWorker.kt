@@ -16,11 +16,15 @@ import java.util.concurrent.TimeUnit
 
 /**
  * Checks the permissions every 15 minutes, also while no blocking service runs (e.g. the
- * Accessibility service was turned off and nothing else of Lares is active).
+ * Accessibility service was turned off and nothing else of Lares is active), and sends the
+ * guardian's weekly summary when it's due.
  */
 class ProtectionCheckWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result {
-        EntryPointAccessors.fromApplication(applicationContext, WorkerEntryPoint::class.java).protectionMonitor().checkPermissionsNow()
+        val entry = EntryPointAccessors.fromApplication(applicationContext, WorkerEntryPoint::class.java)
+        entry.protectionMonitor().checkPermissionsNow()
+        // The guardian's weekly summary rides along (sent when due; a failure is retried next time).
+        runCatching { entry.weeklySummary().sendIfDue() }
         return Result.success()
     }
 

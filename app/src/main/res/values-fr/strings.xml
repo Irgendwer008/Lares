@@ -178,6 +178,8 @@
     <string name="rule_dialog_enabled">Règle active</string>
     <string name="rule_dialog_hint">Assouplir (supprimer, désactiver, augmenter la limite) nécessite le code du gardien.</string>
     <string name="rule_dialog_hint_all">Toute modification des règles nécessite le code du gardien.</string>
+    <string name="rule_private">Privé</string>
+    <string name="rule_private_desc">N’apparaît pas par son nom dans les statistiques ni dans le widget « Temps restant » (compte toujours dans les totaux). Modifier ceci exige le code du gardien.</string>
     <string name="rule_dialog_save">Enregistrer</string>
     <string name="rule_dialog_remove">Supprimer la règle</string>
     <string name="limit_daily">Limite de temps quotidienne</string>
@@ -300,6 +302,65 @@
     <string name="settings_locked_hint">Assouplir des paramètres (désactiver, changer le mode de blocage des applis, le code du gardien, l’heure de réinitialisation ou les canaux de notification) nécessite le code du gardien.</string>
     <string name="settings_guardian_code">Code du gardien</string>
     <string name="settings_only_loosening_off">Désactivé : toute modification des règles et des groupes exige le code.</string>
+    <string name="stats_title">Statistiques d’utilisation</string>
+    <string name="settings_stats">Statistiques d’utilisation</string>
+    <string name="settings_stats_desc">Enregistre le temps décompté de tes limites et combien de fois quelque chose a été bloqué.</string>
+    <string name="settings_stats_private">Applis privées</string>
+    <string name="settings_stats_private_none">Aucune règle ni aucun groupe masqué</string>
+    <string name="settings_stats_private_body">Les règles et groupes cochés n’apparaissent jamais par leur nom – ni dans les statistiques ni dans le widget « Temps restant ». Leur temps est quand même enregistré et compte dans les totaux ; décochés, ils réapparaissent avec tout leur temps. Modifier cette liste exige le code du gardien.</string>
+    <string name="settings_stats_private_empty">Pas encore de règles ni de groupes.</string>
+    <string name="settings_weekly_summary">Résumé hebdomadaire pour le gardien</string>
+    <string name="settings_weekly_summary_desc">Une fois par semaine, les canaux de notification reçoivent le temps d’utilisation de la semaine et le nombre de blocages.</string>
+    <string name="settings_weekly_summary_time">Jour et heure du résumé</string>
+    <string name="settings_weekly_summary_time_value">%1$s, %2$s</string>
+    <string name="settings_weekly_summary_unavailable">Nécessite les statistiques d’utilisation et « Avertir le gardien ».</string>
+    <string name="stats_off_title">Désactiver les statistiques ?</string>
+    <string name="stats_off_body">Tout l’historique d’utilisation est supprimé. La désactivation exige le code du gardien.</string>
+    <string name="stats_off_confirm">Désactiver et supprimer</string>
+    <string name="stats_this_week">7 derniers jours</string>
+    <string name="stats_change_less">%1$d %% de moins que les 7 jours précédents</string>
+    <string name="stats_change_more">%1$d %% de plus que les 7 jours précédents</string>
+    <string name="stats_open">Ouvrir les statistiques</string>
+    <string name="stats_duration_hm">%1$d h %2$d min</string>
+    <string name="stats_duration_m">%1$d min</string>
+    <string name="stats_range_week">7 jours</string>
+    <string name="stats_range_month">30 jours</string>
+    <string name="stats_range_all">Tout</string>
+    <string name="stats_average">En moyenne %1$s par jour</string>
+    <string name="stats_by_rule">Par règle et groupe</string>
+    <string name="stats_kind_app">Appli</string>
+    <string name="stats_kind_website">Site web</string>
+    <string name="stats_kind_group">Groupe</string>
+    <string name="stats_empty">Rien d’enregistré pour l’instant.</string>
+    <string name="stats_legend_used">Temps autorisé utilisé</string>
+    <string name="stats_legend_blocked">Blocages</string>
+    <string name="stats_legend_other">Autres</string>
+    <string name="stats_legend_private">Privé</string>
+    <string name="stats_axis_percent">%1$d %%</string>
+    <string name="stats_share">%1$d %% du temps autorisé</string>
+    <string name="stats_tap_hint">Touchez une barre pour voir de quelles règles et quels groupes elle se compose.</string>
+    <string name="stats_week_of">Semaine du %1$s</string>
+    <string name="stats_empty_day">Aucun temps compté dans une limite ou un minuteur.</string>
+    <string name="widget_time_left_name">Lares – temps restant</string>
+    <string name="widget_time_left_desc">Ce qu’il reste de tes limites et plannings</string>
+    <string name="widget_today_name">Lares – aujourd’hui</string>
+    <string name="widget_today_desc">Temps aujourd’hui, blocages et état de la protection</string>
+    <string name="widget_week_name">Lares – 7 derniers jours</string>
+    <string name="widget_week_desc">Ton utilisation des 7 derniers jours en barres</string>
+    <string name="widget_time_left_title">Temps restant</string>
+    <string name="widget_today_title">Aujourd’hui</string>
+    <string name="widget_left">encore %1$s</string>
+    <string name="widget_used_up">Épuisé</string>
+    <string name="widget_no_limits">Pas encore de limites ni de plannings</string>
+    <string name="widget_stats_off">Les statistiques sont désactivées</string>
+    <string name="widget_status_protected">Protégé</string>
+    <string name="widget_status_unlocked">Déverrouillé · %1$d min</string>
+    <string name="widget_status_paused">En pause · %1$d min</string>
+    <string name="weekly_summary_title">Lares – résumé hebdomadaire</string>
+    <string name="weekly_change_less">%1$d %% de moins que la semaine précédente</string>
+    <string name="weekly_change_more">%1$d %% de plus que la semaine précédente</string>
+    <string name="weekly_change_none">pas encore de semaine précédente pour comparer</string>
+    <string name="weekly_summary_text">7 derniers jours : %1$s dans les applis et sites web limités (%2$s). %3$s</string>
     <string name="settings_only_loosening_on">Ajouter des règles et les durcir est possible sans le code (sauf pour les plannings).</string>
     <string name="settings_only_loosening">Seul l’assouplissement exige le code</string>
     <string name="settings_reset_time">Les limites quotidiennes repartent à</string>
@@ -316,11 +377,17 @@
 
     <!-- Info -->
     <string name="about_title">À propos de Lares</string>
+    <string name="whats_new_title">Nouveautés</string>
+    <string name="whats_new_title_version">Nouveautés de Lares %1$s</string>
+    <string name="whats_new_version">Version %1$s</string>
+    <string name="whats_new_ok">Compris</string>
+    <string name="whats_new_all">Toutes les modifications</string>
+    <string name="whats_new_summary">Les points forts de cette version</string>
     <string name="about_version">Version %1$s</string>
     <string name="about_body">Version %1$s\n\nLares bloque les applis et les sites web que tu choisis. Pour modifier les règles – surtout pour les assouplir –, il faut un code que seul ton gardien connaît.\n\nLogiciel libre sous licence publique générale GNU, version 3 ou ultérieure.</string>
     <string name="privacy_title">Politique de confidentialité</string>
     <string name="privacy_summary">Tout reste sur ce téléphone</string>
-    <string name="privacy_body">Lares fonctionne entièrement sur ce téléphone.\n\n• Pas de compte, pas d’analyse, pas de publicité, pas de pistage, pas de rapports de plantage.\n• Aucune donnée n’est vendue. Rien n’est partagé avec des tiers – sauf avec les services de notification que tu configures toi-même (voir ci-dessous).\n• Tes règles, tes temps d’utilisation, tes paramètres et un journal des événements de protection (p. ex. « heure modifiée ») sont enregistrés uniquement sur ce téléphone. Ils sont exclus des sauvegardes Android et des transferts entre appareils.\n• Le code du gardien n’est enregistré que sous forme de hachage protégé (mot de passe) ou chiffré avec une clé qui ne quitte jamais ce téléphone (appli d’authentification) – un code d’authentification est en plus chiffré avec le code de récupération, pour pouvoir le transférer sur un nouveau téléphone. Le code de récupération n’est enregistré que sous forme de hachage protégé.\n• Lares désactive le remplissage automatique d’Android, pour que les gestionnaires de mots de passe ne proposent jamais d’enregistrer le code du gardien.\n• Si tu actives le service d’accessibilité ou l’accès aux données d’utilisation, Lares s’en sert uniquement pour détecter quelle appli est ouverte – et, tant que le blocage des sites est activé, l’adresse dans la barre d’adresse des navigateurs pris en charge et, tant que « Protéger les paramètres système » est activé, si une page des paramètres système ou une boîte de dialogue de désinstallation concerne Lares (rien d’autre de l’écran). Ces informations sont traitées sur le téléphone sur le moment, ni enregistrées ni envoyées.\n• Le rôle facultatif d’administrateur de l’appareil sert uniquement à empêcher la désinstallation de Lares.\n• Lares se connecte à Internet uniquement pour envoyer des notifications au gardien – et uniquement aux services configurés dans les paramètres (Telegram, ntfy, e-mail, Matrix ou un webhook). Rien n’est envoyé sans un tel canal. Un message contient uniquement le texte de la notification (p. ex. « la protection a été désactivée »), son heure et le modèle du téléphone ; la politique de confidentialité du service choisi s’applique. Les jetons et mots de passe sont enregistrés chiffrés sur le téléphone.\n• Certains liens s’ouvrent dans ton navigateur, qui les charge : la page neutre de Lares affichée quand un site est bloqué (hébergée sur GitHub Pages ; la politique de confidentialité de GitHub s’applique), les conseils pour les fabricants, les pages de l’extension de navigateur (modules Firefox, GitHub) et les pages des bibliothèques.\n• Les fichiers de règles exportés contiennent des règles, des groupes et des plannings – aucun jeton ni temps d’utilisation. Si l’option est activée, ils contiennent aussi le code d’authentification, chiffré avec le code de récupération (inutilisable sans lui) ; jamais le mot de passe.</string>
+    <string name="privacy_body">Lares fonctionne entièrement sur ce téléphone.\n\n• Pas de compte, pas d’analyse, pas de publicité, pas de pistage, pas de rapports de plantage.\n• Aucune donnée n’est vendue. Rien n’est partagé avec des tiers – sauf avec les services de notification que tu configures toi-même (voir ci-dessous).\n• Tes règles, tes temps d’utilisation, tes paramètres, l’historique d’utilisation (si les statistiques sont activées – conservé jusqu’à leur désactivation, qui le supprime) et un journal des événements de protection (p. ex. « heure modifiée ») sont enregistrés uniquement sur ce téléphone. Ils sont exclus des sauvegardes Android et des transferts entre appareils.\n• Le code du gardien n’est enregistré que sous forme de hachage protégé (mot de passe) ou chiffré avec une clé qui ne quitte jamais ce téléphone (appli d’authentification) – un code d’authentification est en plus chiffré avec le code de récupération, pour pouvoir le transférer sur un nouveau téléphone. Le code de récupération n’est enregistré que sous forme de hachage protégé.\n• Lares désactive le remplissage automatique d’Android, pour que les gestionnaires de mots de passe ne proposent jamais d’enregistrer le code du gardien.\n• Si tu actives le service d’accessibilité ou l’accès aux données d’utilisation, Lares s’en sert uniquement pour détecter quelle appli est ouverte – et, tant que le blocage des sites est activé, l’adresse dans la barre d’adresse des navigateurs pris en charge et, tant que « Protéger les paramètres système » est activé, si une page des paramètres système ou une boîte de dialogue de désinstallation concerne Lares (rien d’autre de l’écran). Ces informations sont traitées sur le téléphone sur le moment, ni enregistrées ni envoyées.\n• Le rôle facultatif d’administrateur de l’appareil sert uniquement à empêcher la désinstallation de Lares.\n• Lares se connecte à Internet uniquement pour envoyer des notifications au gardien – et uniquement aux services configurés dans les paramètres (Telegram, ntfy, e-mail, Matrix ou un webhook). Rien n’est envoyé sans un tel canal. Un message contient uniquement le texte de la notification (p. ex. « la protection a été désactivée »), son heure et le modèle du téléphone – le résumé hebdomadaire facultatif uniquement des totaux (temps, évolution, blocages), sans noms d’applis ; la politique de confidentialité du service choisi s’applique. Les jetons et mots de passe sont enregistrés chiffrés sur le téléphone.\n• Certains liens s’ouvrent dans ton navigateur, qui les charge : la page neutre de Lares affichée quand un site est bloqué (hébergée sur GitHub Pages ; la politique de confidentialité de GitHub s’applique), les conseils pour les fabricants, les pages de l’extension de navigateur (modules Firefox, GitHub) et les pages des bibliothèques.\n• Les fichiers de règles exportés contiennent des règles, des groupes et des plannings – aucun jeton ni temps d’utilisation. Si l’option est activée, ils contiennent aussi le code d’authentification, chiffré avec le code de récupération (inutilisable sans lui) ; jamais le mot de passe.</string>
     <string name="license_title">Licence</string>
     <string name="license_summary">GNU GPL, version 3 ou ultérieure</string>
     <string name="license_body">Lares est un logiciel libre : tu peux le redistribuer et/ou le modifier selon les termes de la licence publique générale GNU telle que publiée par la Free Software Foundation, soit la version 3 de la licence, soit (à ton choix) toute version ultérieure.\n\nLares est distribué dans l’espoir qu’il sera utile, mais SANS AUCUNE GARANTIE ; sans même la garantie implicite de QUALITÉ MARCHANDE ou d’ADÉQUATION À UN USAGE PARTICULIER. Voir la licence publique générale GNU pour plus de détails.</string>
@@ -582,5 +649,20 @@
         <item quantity="one">Utilisé par %1$d règle ou groupe</item>
         <item quantity="many">Utilisé par %1$d règles ou groupes</item>
         <item quantity="other">Utilisé par %1$d règles ou groupes</item>
+    </plurals>
+    <plurals name="stats_blocked_today">
+        <item quantity="one">Bloqué %d fois aujourd’hui</item>
+        <item quantity="many">Bloqué %d fois aujourd’hui</item>
+        <item quantity="other">Bloqué %d fois aujourd’hui</item>
+    </plurals>
+    <plurals name="stats_blocked">
+        <item quantity="one">Bloqué %d fois</item>
+        <item quantity="many">Bloqué %d fois</item>
+        <item quantity="other">Bloqué %d fois</item>
+    </plurals>
+    <plurals name="settings_stats_private_count">
+        <item quantity="one">%d règle ou groupe masqué</item>
+        <item quantity="many">%d règles ou groupes masqués</item>
+        <item quantity="other">%d règles ou groupes masqués</item>
     </plurals>
 </resources>

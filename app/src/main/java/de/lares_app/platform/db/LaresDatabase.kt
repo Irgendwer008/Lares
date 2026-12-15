@@ -6,6 +6,7 @@
 package de.lares_app.platform.db
 
 import androidx.room.AutoMigration
+import androidx.room.ColumnInfo
 import androidx.room.Dao
 import androidx.room.Database
 import androidx.room.Entity
@@ -66,6 +67,29 @@ data class WindowUsageEntity(
     val foregroundMillis: Long,
     /** Start date of the window instance (for cleaning up). */
     val dateEpochDay: Long,
+)
+
+/** Usage stats per stats day (= usage period; since schema 3). Kept until stats are switched off. */
+@Entity(tableName = "stats_days")
+data class StatsDayEntity(
+    @PrimaryKey val dayStartMillis: Long,
+    val usedMillis: Long,
+    val blocks: Int,
+    /** The day's allowed time (limits and timers of all rules / groups that had one). */
+    @ColumnInfo(defaultValue = "0") val allowedMillis: Long = 0,
+)
+
+/** Time per rule / group per stats day (since schema 3), with its name at the time (deleted rules stay readable). */
+@Entity(tableName = "stats_owners", primaryKeys = ["dayStartMillis", "owner"], indices = [Index("dayStartMillis")])
+data class StatsOwnerEntity(
+    val dayStartMillis: Long,
+    /** "r<rule id>" / "g<group id>". */
+    val owner: String,
+    /** [de.lares_app.core.stats.OwnerKind] name. */
+    val kind: String,
+    /** Package name, website or group name. */
+    val label: String,
+    val usedMillis: Long,
 )
 
 /** Summed foreground time of all group members per usage period. */
@@ -207,6 +231,45 @@ interface ScheduleDao {
 }
 
 @Dao
+interface StatsDao {
+    @Query("SELECT * FROM stats_days WHERE dayStartMillis >= :fromMillis ORDER BY dayStartMillis")
+    fun observeDays(fromMillis: Long): Flow<List<StatsDayEntity>>
+
+    @Query("SELECT * FROM stats_days WHERE dayStartMillis >= :fromMillis ORDER BY dayStartMillis")
+    suspend fun days(fromMillis: Long): List<StatsDayEntity>
+
+    @Query("SELECT * FROM stats_days WHERE dayStartMillis = :dayStartMillis")
+    suspend fun day(dayStartMillis: Long): StatsDayEntity?
+
+    @Query("SELECT * FROM stats_owners WHERE dayStartMillis = :dayStartMillis")
+    suspend fun owners(dayStartMillis: Long): List<StatsOwnerEntity>
+
+    @Query("SELECT * FROM stats_owners WHERE dayStartMillis >= :fromMillis")
+    fun observeOwners(fromMillis: Long): Flow<List<StatsOwnerEntity>>
+
+    @Query("SELECT * FROM stats_owners WHERE dayStartMillis >= :fromMillis")
+    suspend fun ownersFrom(fromMillis: Long): List<StatsOwnerEntity>
+
+    @Upsert
+    suspend fun upsertDay(day: StatsDayEntity)
+
+    @Upsert
+    suspend fun upsertOwners(owners: List<StatsOwnerEntity>)
+
+    @Query("DELETE FROM stats_days")
+    suspend fun deleteDays()
+
+    @Query("DELETE FROM stats_owners")
+    suspend fun deleteOwners()
+
+    @Transaction
+    suspend fun deleteAll() {
+        deleteDays()
+        deleteOwners()
+    }
+}
+
+@Dao
 interface TamperEventDao {
     @Query("SELECT * FROM tamper_events ORDER BY timestampMillis DESC")
     fun observeAll(): Flow<List<TamperEventEntity>>
@@ -224,13 +287,14 @@ interface TamperEventDao {
 @Database(
     entities = [
         RuleEntity::class, UsageEntity::class, TamperEventEntity::class, RuleGroupEntity::class, GroupUsageEntity::class,
-        ScheduleEntity::class, WindowUsageEntity::class,
+        ScheduleEntity::class, WindowUsageEntity::class, StatsDayEntity::class, StatsOwnerEntity::class,
     ],
     // Released: every schema change gets a new version and a migration (schemas in app/schemas/).
     // 1 → 2 (1.2): schedules, window usage, scheduleId on rules / groups.
-    version = 2,
+    // 2 → 3 (1.3): usage stats (stats_days, stats_owners).
+    version = 3,
     exportSchema = true,
-    autoMigrations = [AutoMigration(from = 1, to = 2)],
+    autoMigrations = [AutoMigration(from = 1, to = 2), AutoMigration(from = 2, to = 3)],
 )
 abstract class LaresDatabase : RoomDatabase() {
     abstract fun ruleDao(): RuleDao
@@ -242,6 +306,8 @@ abstract class LaresDatabase : RoomDatabase() {
     abstract fun groupDao(): GroupDao
 
     abstract fun scheduleDao(): ScheduleDao
+
+    abstract fun statsDao(): StatsDao
 
     companion object {
         const val NAME = "lares.db"

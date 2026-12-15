@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -24,6 +25,9 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import de.lares_app.MainActivity
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 
 private const val TRANSITION_MS = 250
 
@@ -48,6 +52,7 @@ private object Routes {
 
     const val SCHEDULES = "schedules"
     const val BROWSER_EXTENSION = "browser_extension"
+    const val STATS = "stats"
     private const val SCHEDULE_BASE = "schedule"
     const val SCHEDULE = "$SCHEDULE_BASE?${ScheduleEditorViewModel.ARG_ID}={${ScheduleEditorViewModel.ARG_ID}}"
 
@@ -59,7 +64,7 @@ private object Routes {
 
 /** Shows setup until the unlock method is configured, then the main navigation. */
 @Composable
-fun LaresRoot(main: MainViewModel = hiltViewModel()) {
+fun LaresRoot(openRequest: StateFlow<String?> = MutableStateFlow(null), onOpened: () -> Unit = {}, main: MainViewModel = hiltViewModel()) {
     val gate by main.gate.collectAsStateWithLifecycle()
     when (val g = gate) {
         AppGate.Loading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -68,6 +73,12 @@ fun LaresRoot(main: MainViewModel = hiltViewModel()) {
         is AppGate.Setup -> SetupScreen(mode = g.mode)
         AppGate.Home -> {
             val nav = rememberNavController()
+            // Opened from a widget: go straight to its screen (once).
+            val open by openRequest.collectAsStateWithLifecycle()
+            LaunchedEffect(open) {
+                if (open == MainActivity.OPEN_STATS) nav.navigate(Routes.STATS) { launchSingleTop = true }
+                if (open != null) onOpened()
+            }
             NavHost(
                 nav,
                 startDestination = Routes.HOME,
@@ -82,8 +93,10 @@ fun LaresRoot(main: MainViewModel = hiltViewModel()) {
                         onAddRule = { groupId -> nav.navigate(Routes.addRule(groupId)) },
                         onOpenSettings = { highlight -> nav.navigate(Routes.settings(highlight)) },
                         onOpenSchedules = { nav.navigate(Routes.SCHEDULES) },
+                        onOpenStats = { nav.navigate(Routes.STATS) },
                     )
                 }
+                composable(Routes.STATS) { StatsScreen(onBack = { nav.popBackStack() }) }
                 composable(Routes.SCHEDULES) {
                     SchedulesScreen(onBack = { nav.popBackStack() }, onOpen = { id -> nav.navigate(Routes.schedule(id)) })
                 }

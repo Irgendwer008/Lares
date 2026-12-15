@@ -31,7 +31,7 @@ import kotlinx.coroutines.runBlocking
  * Lares theme: warm clay orange (primary) with olive (secondary) and Pompeian teal (tertiary)
  * accents on parchment surfaces; text in the dark brown of the logo.
  */
-private val LightColors = lightColorScheme(
+internal val LightColors = lightColorScheme(
     primary = Color(0xFF9A5326),
     onPrimary = Color(0xFFFFFFFF),
     primaryContainer = Color(0xFFFFDCC4),
@@ -66,7 +66,7 @@ private val LightColors = lightColorScheme(
     inversePrimary = Color(0xFFFFB783),
 )
 
-private val DarkColors = darkColorScheme(
+internal val DarkColors = darkColorScheme(
     primary = Color(0xFFFFB783),
     onPrimary = Color(0xFF532200),
     primaryContainer = Color(0xFF773C11),

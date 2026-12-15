@@ -1,0 +1,6 @@
+• Nutzungsstatistik: die letzten 7 Tage auf der Startseite, Details auf einer eigenen Seite (abschaltbar)
+• Widgets: Restzeit, heute und die letzten 7 Tage
+• Privat: der Guardian kann Regeln und Gruppen in Statistik und Widgets namentlich ausblenden
+• Optionale Wochenübersicht für den Guardian, an einem frei wählbaren Tag und zu frei wählbarer Uhrzeit
+
+Alle Änderungen (Englisch): https://irgendwer008.github.io/Lares/changelog.html

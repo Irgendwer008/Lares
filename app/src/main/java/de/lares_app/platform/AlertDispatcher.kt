@@ -135,6 +135,8 @@ interface WorkerEntryPoint {
     fun alertDelivery(): AlertDelivery
 
     fun protectionMonitor(): ProtectionMonitor
+
+    fun weeklySummary(): WeeklySummary
 }
 
 class AlertWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {

@@ -6,6 +6,47 @@ only the most important changes and link here
 (<https://irgendwer008.github.io/Lares/changelog.html>); this file is the complete version. Keep it up to date with every
 user-visible change, and paste a version's section into its GitHub release when tagging.
 
+## 1.3.0 – in progress
+
+### Usage stats (new)
+- Lares now records how much time counted toward your limits and timers, and how often something
+  was blocked – per day (a day starts at the reset time), only on this phone.
+- **Main screen:** a card with the last 7 days as a chart – bars for the share of the allowed time
+  used, split into the rules and groups behind it (their colors and app icons), a line for how
+  often something was blocked, with an axis for each – plus the change against the 7 days before.
+  Rules and groups that are switched off are left out of the charts.
+- **Stats page** (tap the card): 7 days, 30 days or everything; time and blocks per day (per week
+  for everything); time per rule and group. Tap a bar to see that day's (or week's) rules and
+  groups.
+- Switch it on or off on the blocking-mode page of the first setup and in **Settings → Usage
+  stats**. Switching it off deletes the history and needs the guardian code.
+- **Private apps:** the guardian can hide rules and groups by name – on the stats page and in the
+  "Time left" widget (Settings → Private apps, or the "Private" switch when tapping a rule or
+  group on the main screen). Their time is still recorded and counts in the totals; changing it
+  needs the code.
+
+### Weekly summary for the guardian (new, optional)
+- Once a week the guardian's notification channels get the week's time, its change and how often
+  something was blocked – totals only, no app names. **Settings → Weekly summary for the
+  guardian**, at a day and time of your choice (Sunday 18:00 by default); switching it off or
+  changing the time needs the code.
+
+### Widgets (new)
+- **Time left:** what's left of your limits and schedules, what runs out first on top.
+- **Today:** time today, times blocked and the protection status.
+- **Last 7 days:** the same chart as on the main screen.
+- In the Lares or wallpaper colors, like the app; a tap opens Lares ("Last 7 days" opens the
+  stats page).
+- They update right away when you return to the home screen, and when rules, schedules, a pause
+  or the daily reset change something.
+
+### What's new
+- After an update, a short dialog shows the version's highlights, with a link to all changes. It
+  can be opened again in **Settings → What's new**.
+
+### Under the hood
+- Database version 3 (automatic migration).
+
 ## 1.2.0 – 2026-11-30
 
 ### Schedules (new)

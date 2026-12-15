@@ -53,6 +53,23 @@ data class AppSettings(
     val websiteHintDismissed: Boolean = false,
     /** The first setup is complete, but its last page ("All set") is still to be shown / closed. */
     val finishInfoPending: Boolean = false,
+    /** Usage stats are recorded and shown (main screen, stats page, widgets). Off deletes the history. */
+    val statsEnabled: Boolean = true,
+    /**
+     * "Private" rules / groups ([de.lares_app.core.policy.PolicyEngine.ownerKey]): recorded in full,
+     * but never shown by name (stats page, "Time left" widget); the totals include them.
+     */
+    val statsExcludedOwners: Set<String> = emptySet(),
+    /** The version (code) opened last – "What's new" shows the versions after it (null: before 1.3). */
+    val lastSeenVersionCode: Int? = null,
+    /** The guardian gets a weekly summary of the stats through the notification channels. */
+    val weeklySummary: Boolean = false,
+    /** When the last weekly summary was sent (or the summary was switched on / rescheduled), wall clock. */
+    val lastWeeklySummaryMillis: Long? = null,
+    /** Weekday of the weekly summary (ISO 1 = Monday … 7 = Sunday). */
+    val weeklySummaryDay: Int = 7,
+    /** Time of the weekly summary, minutes after midnight (local time). */
+    val weeklySummaryMinute: Int = 18 * 60,
     /**
      * Up to 1.1 only loosening rule changes needed the code; since 1.2 every rule change does by
      * default. True = the old behavior (tightening free). Changing it needs the code.

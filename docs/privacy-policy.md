@@ -1,6 +1,6 @@
 # Privacy Policy – Lares
 
-_Last updated: 2026-11-30_
+_Last updated: 2026-12-14_
 
 Lares works entirely on your phone.
 
@@ -13,6 +13,12 @@ Lares works entirely on your phone.
 - Your rules (blocked apps and websites, limits, groups), usage times, settings and a log of
   protection events (e.g. "clock changed", with time and details such as the time zones) are
   stored only on the phone, in the app's private storage.
+- If usage stats are on (the default; Settings → Usage stats), Lares keeps a usage history: per
+  day the time counted toward limits and timers, how often something was blocked, and the time per
+  rule / group with its name. It stays on the phone until stats are switched off, which deletes it.
+  Rules and groups marked as private (set by the guardian) are recorded too, but never shown by
+  name – not on the stats page and not in the "Time left" widget.
+  Home screen widgets show the same data on your home screen.
 - They are excluded from Android cloud backups and device-to-device transfers.
 - The guardian code is stored only as a salted hash (password) or encrypted with an Android
   Keystore key that never leaves the phone (authenticator app). An authenticator code is
@@ -34,8 +40,10 @@ Lares works entirely on your phone.
   configured in the settings (Telegram, ntfy, email via the SMTP server you enter, Matrix or a
   webhook URL). Nothing is sent unless such a channel is set up.
 - A notification contains only its text (e.g. a test message or "protection was disabled"), its
-  time and the phone model. The data processing of the chosen service (e.g. Telegram) is subject to that
-  service's own privacy policy.
+  time and the phone model. The optional weekly summary contains only totals (the week's time, its
+  change against the week before, how often something was blocked) – no app or website names. The
+  data processing of the chosen service (e.g. Telegram) is subject to that service's own privacy
+  policy.
 - Some links open in your browser, which loads them – Lares itself sends nothing: Lares' neutral
   page shown when a website is blocked (`irgendwer008.github.io/Lares/blocked/`, a static page
   without scripts or external resources, hosted on GitHub Pages – GitHub's privacy policy

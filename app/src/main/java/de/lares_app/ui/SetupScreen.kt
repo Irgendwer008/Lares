@@ -170,6 +170,7 @@ fun SetupScreen(mode: SetupMode, onDone: () -> Unit = {}, onCancel: () -> Unit =
                         onChoose = vm::chooseBlockingMode,
                         onWebsiteBlocking = vm::setWebsiteBlocking,
                         onProtection = vm::setProtection,
+                        onStats = vm::setStatsEnabled,
                         onContinue = vm::continueFromMode,
                     )
                 }
@@ -325,6 +326,7 @@ private fun ChooseBlockingMode(
     onChoose: (BlockingMode) -> Unit,
     onWebsiteBlocking: (Boolean) -> Unit,
     onProtection: (Protection, Boolean) -> Unit,
+    onStats: (Boolean) -> Unit,
     onContinue: () -> Unit,
 ) {
     Title(stringResource(R.string.setup_mode_title))
@@ -359,6 +361,8 @@ private fun ChooseBlockingMode(
         SetupSwitch(stringResource(title), stringResource(desc), protection in protections.protections) { onProtection(protection, it) }
     }
     Text(stringResource(R.string.setup_protection_hint), style = MaterialTheme.typography.bodySmall)
+    Text(stringResource(R.string.stats_title), style = MaterialTheme.typography.titleMedium)
+    SetupSwitch(stringResource(R.string.settings_stats), stringResource(R.string.settings_stats_desc), protections.statsEnabled, onChange = onStats)
     BackAndNext(onBack) { Button(onClick = onContinue) { Text(stringResource(R.string.setup_continue)) } }
 }
 

@@ -92,6 +92,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import de.lares_app.R
+import de.lares_app.core.policy.PolicyEngine
 import de.lares_app.core.policy.RuleType
 import de.lares_app.core.data.SetupIssue
 import de.lares_app.core.policy.RuleGroup
@@ -108,11 +109,12 @@ fun HomeScreen(
     onAddRule: (groupId: Long?) -> Unit,
     onOpenSettings: (SettingsHighlight?) -> Unit,
     onOpenSchedules: () -> Unit,
+    onOpenStats: () -> Unit,
     vm: HomeViewModel = hiltViewModel(),
 ) {
     val schedules by vm.schedules.collectAsStateWithLifecycle()
     CompositionLocalProvider(LocalScheduleChoice provides ScheduleChoice(schedules.orEmpty(), onOpenSchedules)) {
-        HomeContentScreen(onAddRule, onOpenSettings, vm)
+        HomeContentScreen(onAddRule, onOpenSettings, onOpenStats, vm)
     }
 }
 
@@ -121,9 +123,11 @@ fun HomeScreen(
 private fun HomeContentScreen(
     onAddRule: (groupId: Long?) -> Unit,
     onOpenSettings: (SettingsHighlight?) -> Unit,
+    onOpenStats: () -> Unit,
     vm: HomeViewModel,
 ) {
     val content by vm.content.collectAsStateWithLifecycle()
+    val stats by vm.stats.collectAsStateWithLifecycle()
     val setupIssues by vm.setupIssues.collectAsStateWithLifecycle()
     val context = LocalContext.current
     var showAccessibilityDisclosure by remember { mutableStateOf(false) }
@@ -288,6 +292,8 @@ private fun HomeContentScreen(
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         items(tiles.size) { i -> LaresColors { InfoTiles(listOf(tiles[i]), fixedColumns = 1) } }
+                        // Stats below the info boxes.
+                        stats?.let { card -> item(key = "stats") { StatsCardView(card, onOpenStats) } }
                     }
                     LazyColumn(
                         modifier = Modifier.weight(1f).fillMaxHeight(),
@@ -304,6 +310,8 @@ private fun HomeContentScreen(
                     // One below the other on phones, side by side from 600 dp.
                     // The info boxes keep the Lares colors, also with wallpaper colors.
                     item(key = "info-tiles") { LaresColors { InfoTiles(tiles) } }
+                    // Stats between the info boxes and the rules.
+                    stats?.let { card -> item(key = "stats") { StatsCardView(card, onOpenStats) } }
                     rules(1)
                 }
             }
@@ -311,6 +319,9 @@ private fun HomeContentScreen(
     }
 
     if (showUnlock) UnlockDialog(onDismiss = { showUnlock = false })
+    // After an update: what's new in this version.
+    val whatsNew by vm.whatsNewEntries.collectAsStateWithLifecycle()
+    if (whatsNew.isNotEmpty()) WhatsNewDialog(whatsNew, onDismiss = vm::dismissWhatsNew)
     if (showAccessibilityDisclosure) {
         AlertDialog(
             onDismissRequest = { showAccessibilityDisclosure = false },
@@ -335,10 +346,16 @@ private fun HomeContentScreen(
         )
     }
     editingGroup?.let { group ->
+        val owner = PolicyEngine.ownerKey(0, group.id)
+        val wasPrivate = owner in content.statsExcludedOwners
         GroupDialog(
             initial = group,
-            onSave = { name, limit, schedule ->
-                vm.updateGroup(group.copy(name = name, limitMinutesPerDay = limit, scheduleId = schedule))
+            isPrivate = wasPrivate.takeIf { content.statsEnabled },
+            onSave = { name, limit, schedule, private ->
+                if (name != group.name || limit != group.limitMinutesPerDay || schedule != group.scheduleId) {
+                    vm.updateGroup(group.copy(name = name, limitMinutesPerDay = limit, scheduleId = schedule))
+                }
+                if (private != wasPrivate) vm.setPrivate(owner, private)
                 editingGroupId = null
             },
             onDelete = {
@@ -366,14 +383,18 @@ private fun HomeContentScreen(
                 onDismiss = { selectedId = null },
             )
         } else {
+            val owner = PolicyEngine.ownerKey(item.rule.id, null)
+            val wasPrivate = owner in content.statsExcludedOwners
             RuleDialog(
                 item = item,
                 groups = content.groups.map { it.group },
                 hint = ruleHint(content.everyChangeNeedsCode),
+                isPrivate = wasPrivate.takeIf { content.statsEnabled },
                 onDismiss = { selectedId = null },
-                onSave = { limit, enabled, schedule ->
+                onSave = { limit, enabled, schedule, private ->
                     val r = item.rule
                     if (limit != r.limitMinutesPerDay || enabled != r.enabled || schedule != r.scheduleId) vm.updateRule(r.id, limit, enabled, schedule)
+                    if (private != wasPrivate) vm.setPrivate(owner, private)
                     selectedId = null
                 },
                 onMoveToGroup = { groupId ->
@@ -641,8 +662,15 @@ private fun GroupCardContent(
 
 /** Edit a group (new groups are created in the "Group" tab of the add screen). */
 @Composable
-private fun GroupDialog(initial: RuleGroup, onSave: (String, Int?, Long?) -> Unit, onDelete: () -> Unit, onDismiss: () -> Unit) {
+private fun GroupDialog(
+    initial: RuleGroup,
+    isPrivate: Boolean?,
+    onSave: (String, Int?, Long?, Boolean) -> Unit,
+    onDelete: () -> Unit,
+    onDismiss: () -> Unit,
+) {
     var name by remember { mutableStateOf(initial.name) }
+    var private by rememberSaveable { mutableStateOf(isPrivate == true) }
     val limit = rememberLimitState(initial.limitMinutesPerDay, initial.scheduleId)
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -658,12 +686,13 @@ private fun GroupDialog(initial: RuleGroup, onSave: (String, Int?, Long?) -> Uni
                     modifier = Modifier.fillMaxWidth(),
                 )
                 LimitSelector(limit)
+                if (isPrivate != null) PrivateSwitch(private) { private = it }
                 Text(stringResource(R.string.group_explanation), style = MaterialTheme.typography.bodySmall)
                 TextButton(onClick = onDelete) { Text(stringResource(R.string.group_delete), color = MaterialTheme.colorScheme.error) }
             }
         },
         confirmButton = {
-            TextButton(onClick = { onSave(name, limit.limit, limit.schedule) }, enabled = name.isNotBlank() && limit.isValid) {
+            TextButton(onClick = { onSave(name, limit.limit, limit.schedule, private) }, enabled = name.isNotBlank() && limit.isValid) {
                 Text(stringResource(R.string.rule_dialog_save))
             }
         },
@@ -760,13 +789,15 @@ private fun RuleDialog(
     item: RuleItem,
     groups: List<RuleGroup>,
     hint: Int,
+    isPrivate: Boolean?,
     onDismiss: () -> Unit,
-    onSave: (Int?, Boolean, Long?) -> Unit,
+    onSave: (Int?, Boolean, Long?, Boolean) -> Unit,
     onMoveToGroup: (Long) -> Unit,
     onRemove: () -> Unit,
 ) {
     val limit = rememberLimitState(item.rule.limitMinutesPerDay, item.rule.scheduleId)
     var enabled by remember { mutableStateOf(item.rule.enabled) }
+    var private by rememberSaveable { mutableStateOf(isPrivate == true) }
     var pickGroup by remember { mutableStateOf(false) }
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -783,6 +814,7 @@ private fun RuleDialog(
                     Text(stringResource(R.string.rule_dialog_enabled))
                     Switch(checked = enabled, onCheckedChange = null)
                 }
+                if (isPrivate != null) PrivateSwitch(private) { private = it }
                 Text(stringResource(hint), style = MaterialTheme.typography.bodySmall)
                 if (groups.isNotEmpty()) {
                     TextButton(onClick = { pickGroup = true }) { Text(stringResource(R.string.rule_add_to_group)) }
@@ -793,7 +825,7 @@ private fun RuleDialog(
             }
         },
         confirmButton = {
-            TextButton(onClick = { onSave(limit.limit, enabled, limit.schedule) }, enabled = limit.isValid) {
+            TextButton(onClick = { onSave(limit.limit, enabled, limit.schedule, private) }, enabled = limit.isValid) {
                 Text(stringResource(R.string.rule_dialog_save))
             }
         },
@@ -982,3 +1014,20 @@ private fun CardOutlinedButton(onClick: () -> Unit, content: @Composable RowScop
         content = content,
     )
 }
+
+/** "Private": not recorded in the usage stats (changing it needs the guardian code). */
+@Composable
+private fun PrivateSwitch(checked: Boolean, onChange: (Boolean) -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().toggleable(value = checked, role = Role.Switch, onValueChange = onChange),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(stringResource(R.string.rule_private))
+            Text(stringResource(R.string.rule_private_desc), style = MaterialTheme.typography.bodySmall)
+        }
+        Switch(checked = checked, onCheckedChange = null)
+    }
+}
+

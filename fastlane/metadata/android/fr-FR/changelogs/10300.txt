@@ -1,0 +1,6 @@
+• Statistiques d’utilisation : les 7 derniers jours sur l’écran principal, détails sur une page dédiée (désactivables)
+• Widgets : temps restant, aujourd’hui et les 7 derniers jours
+• Privé : le gardien peut masquer le nom des règles et groupes dans les statistiques et les widgets
+• Résumé hebdomadaire facultatif pour le gardien, au jour et à l’heure de votre choix
+
+Toutes les modifications (en anglais) : https://irgendwer008.github.io/Lares/changelog.html

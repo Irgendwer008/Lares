@@ -11,6 +11,7 @@ import android.os.Build
 import de.lares_app.R
 import de.lares_app.core.data.TamperEvent
 import de.lares_app.core.data.TamperEventType
+import de.lares_app.core.stats.WeekComparison
 import java.text.DateFormat
 import java.util.Date
 import java.util.Locale
@@ -27,6 +28,19 @@ class AlertMessages(private val context: Context) {
     fun test(language: String): Pair<String, String> {
         val c = localized(language)
         return c.getString(R.string.alert_test_title) to c.getString(R.string.alert_test_body, Build.MODEL ?: "Android")
+    }
+
+    /** @return title and text of the guardian's weekly summary. */
+    fun weekly(language: String, week: WeekComparison): Pair<String, String> {
+        val c = localized(language)
+        val minutes = week.usedMillis / 60_000
+        val duration = if (minutes >= 60) c.getString(R.string.stats_duration_hm, minutes / 60, minutes % 60) else c.getString(R.string.stats_duration_m, minutes)
+        val change = week.changePercent?.let {
+            if (it <= 0) c.getString(R.string.weekly_change_less, -it) else c.getString(R.string.weekly_change_more, it)
+        } ?: c.getString(R.string.weekly_change_none)
+        val blocked = c.resources.getQuantityString(R.plurals.stats_blocked, week.blocks, week.blocks)
+        return c.getString(R.string.weekly_summary_title) to
+            c.getString(R.string.weekly_summary_text, duration, change, blocked) + "\n\n" + c.getString(R.string.alert_footer, Build.MODEL ?: "Android")
     }
 
     /** @return title and text of a message about [events] (oldest first). */
