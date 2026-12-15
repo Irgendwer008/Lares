@@ -258,6 +258,9 @@ class BlockingController(
         if (packageName in homeApps) widgets.refresh { usage.flush() }
     }
 
+    /** [packageName] is a home screen app (launcher). */
+    fun isHomeScreen(packageName: String): Boolean = packageName in homeApps
+
     /** Apps with a visible window right now (from the accessibility service's window list). */
     fun onVisibleApps(packages: Set<String>) {
         if (packages == visibleApps) return

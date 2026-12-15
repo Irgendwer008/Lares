@@ -144,6 +144,10 @@ Where Lares stands and what comes next. Finished work is described in more detai
   schedule switch needs the code.
 
 ## Version 1.3 – stats & widgets (released)
+**1.3.1** (fixes): widgets merged by R8 (all showed "Time left" – keep rule in
+`app/keep-rules.pro`); home screen of gesture launchers recognized from the window list
+(Accessibility mode), so the closed app stops counting.
+
 **Usage stats** (decided 2026-12-14) – done
 - Recorded per stats day (= usage period, so a day starts at the reset time): only time counted
   toward limits and timers, time per rule / group (with its name), how often a block screen was

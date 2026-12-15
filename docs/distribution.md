@@ -107,7 +107,9 @@ only if a store forces divergence – currently none is planned.
 - Logo outlines come from the URW **P052** typeface (URW base 35 fonts, AGPL-3.0 with font
   exception), converted to paths – no font file is shipped; compatible with GPL-3.0.
 - The GPL-3.0 text of Lares is generated from the repo's `LICENSE` into `R.raw.lares_license`
-  (Gradle task `generateLicenseRes`) and shown offline. The store changelogs are copied into the
+  (Gradle task `generateLicenseRes`) and shown offline.
+- Extra R8 keep rules for release builds are in `app/keep-rules.pro` (e.g. the widget classes –
+  Glance finds widgets by class name, so R8 must not merge them). The store changelogs are copied into the
   app's assets the same way (`generateWhatsNewAssets`, for "What's new").
 
 ## Consequences for development

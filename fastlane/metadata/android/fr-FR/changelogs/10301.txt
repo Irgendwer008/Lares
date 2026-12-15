@@ -1,0 +1,4 @@
+• Widgets : corrigé l’affichage de « Temps restant » sur les trois widgets
+• Écran d’accueil : avec certains lanceurs (p. ex. celui de Motorola), l’appli qui vient d’être fermée ne continue plus à compter
+
+Toutes les modifications (en anglais) : https://irgendwer008.github.io/Lares/changelog.html

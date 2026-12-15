@@ -122,9 +122,18 @@ class LaresAccessibilityService : AccessibilityService(), BlockingHost {
                     "${w.root?.packageName ?: "?"} (pip=${w.isInPictureInPictureMode})"
                 }
             }
-            val apps = appWindows.mapNotNull { it.root?.packageName?.toString() }
-                .filterNot { it in TRANSIENT || it in keyboards }
+            // Gesture launchers (e.g. Moto's) often show the home screen without a window event
+            // for an activity – the app just closed would stay "in use" and keep counting. So: a
+            // home screen in front is the app in use, and other app windows (still animating
+            // away) aren't visible – except picture-in-picture.
+            val active = appWindows.firstOrNull { it.isActive || it.isFocused }?.root?.packageName?.toString()
+            val onHome = active != null && controller.isHomeScreen(active)
+            val apps = appWindows
+                .filter { !onHome || it.isInPictureInPictureMode }
+                .mapNotNull { it.root?.packageName?.toString() }
+                .filterNot { it in TRANSIENT || it in keyboards || (onHome && it == active) }
                 .toSet()
+            if (onHome) controller.onForeground(BlockingMode.ACCESSIBILITY, active)
             controller.onVisibleApps(apps)
         }, URL_READ_DELAY_MILLIS)
     }

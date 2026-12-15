@@ -274,6 +274,7 @@ private fun rememberWidgetData(context: Context, initial: WidgetData): WidgetDat
 
 private val SMALL = DpSize(110.dp, 48.dp)
 private val MEDIUM = DpSize(180.dp, 110.dp)
+private val WIDE_ROW = DpSize(180.dp, 48.dp)
 
 /** Rules / groups with a limit or schedule: what's left; small = only the one running out first. */
 class TimeLeftWidget : GlanceAppWidget() {
@@ -294,7 +295,8 @@ class TimeLeftWidgetReceiver : GlanceAppWidgetReceiver() {
 
 /** Today: time counted, times blocked, protection status. */
 class TodayWidget : GlanceAppWidget() {
-    override val sizeMode = SizeMode.Responsive(setOf(SMALL, MEDIUM))
+    // One row high by default (2 × 1); taller sizes stack the lines.
+    override val sizeMode = SizeMode.Responsive(setOf(SMALL, WIDE_ROW, MEDIUM))
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         val initial = WidgetData.load(context)
@@ -426,11 +428,28 @@ private fun TodayContent(data: WidgetData) {
         WidgetStatus.UNLOCKED -> context.getString(R.string.widget_status_unlocked, data.statusMinutes ?: 0)
         WidgetStatus.PAUSED -> context.getString(R.string.widget_status_paused, data.statusMinutes ?: 0)
     }
+    val blocked = context.resources.getQuantityString(R.plurals.stats_blocked_today, data.todayBlocks, data.todayBlocks)
+    if (LocalSize.current.height < 100.dp) {
+        // One row: time today on the left, blocks and status on the right (if there's room).
+        Row(GlanceModifier.fillMaxSize(), verticalAlignment = Alignment.Vertical.CenterVertically) {
+            Column(GlanceModifier.defaultWeight()) {
+                Label(context.getString(R.string.widget_today_title), size = 11.sp, bold = true, color = GlanceTheme.colors.primary)
+                Label(if (data.statsEnabled) duration(context, data.todayMillis) else context.getString(R.string.widget_stats_off), size = if (data.statsEnabled) 18.sp else 12.sp, bold = data.statsEnabled)
+            }
+            if (LocalSize.current.width >= 170.dp) {
+                Column(horizontalAlignment = Alignment.Horizontal.End) {
+                    if (data.statsEnabled) Label(blocked, size = 11.sp)
+                    Label(status, size = 11.sp, color = GlanceTheme.colors.onSurfaceVariant)
+                }
+            }
+        }
+        return
+    }
     Column(GlanceModifier.fillMaxSize(), verticalAlignment = Alignment.Vertical.CenterVertically) {
         Label(context.getString(R.string.widget_today_title), size = 13.sp, bold = true, color = GlanceTheme.colors.primary)
         if (data.statsEnabled) {
             Label(duration(context, data.todayMillis), size = 20.sp, bold = true)
-            Label(context.resources.getQuantityString(R.plurals.stats_blocked_today, data.todayBlocks, data.todayBlocks))
+            Label(blocked)
         } else {
             Label(context.getString(R.string.widget_stats_off))
         }

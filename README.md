@@ -9,7 +9,7 @@ apps and websites to block – always, after a daily time limit, or by a weekly 
 the rules needs a code that only a trusted person – your **guardian**, e.g. a friend or family
 member – knows.
 
-> **Status:** version 1.3.0 – available on Google Play.
+> **Status:** version 1.3.1 – available on Google Play.
 
 Disclaimer: This app would not have been possible without the use of AI. While everything
 generated was checked over, there may still be bugs hidden in the code. If you find any, feel free

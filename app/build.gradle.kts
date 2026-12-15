@@ -16,8 +16,8 @@ import java.util.Properties
  * so it always grows with the name. Both are written out as literals (F-Droid's update check reads
  * them from this file); the build fails if they don't match. See docs/distribution.md.
  */
-val appVersion = "1.3.0"
-val appVersionCode = 10300
+val appVersion = "1.3.1"
+val appVersionCode = 10301
 appVersion.split('.').map(String::toInt).let { (major, minor, patch) ->
     require(minor < 100 && patch < 100) { "minor / patch must stay below 100" }
     require(appVersionCode == major * 10_000 + minor * 100 + patch) { "appVersionCode doesn't match appVersion" }
@@ -96,6 +96,7 @@ android {
                 // made R8 split Kotlin's package-private SequencesKt parts across packages →
                 // IllegalAccessError at startup.)
                 enable = true
+                keepRules { files.add(file("keep-rules.pro")) }
             }
         }
         // Release-like build (optimized, not debuggable) for testing performance on a device.

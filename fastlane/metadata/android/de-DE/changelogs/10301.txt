@@ -1,0 +1,4 @@
+• Widgets: behoben, dass alle drei Widgets „Restzeit“ zeigten
+• Startbildschirm: mit manchen Launchern (z. B. von Motorola) zählt die gerade geschlossene App nicht mehr weiter
+
+Alle Änderungen (Englisch): https://irgendwer008.github.io/Lares/changelog.html

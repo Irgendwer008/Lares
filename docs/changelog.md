@@ -6,6 +6,19 @@ only the most important changes and link here
 (<https://irgendwer008.github.io/Lares/changelog.html>); this file is the complete version. Keep it up to date with every
 user-visible change, and paste a version's section into its GitHub release when tagging.
 
+## 1.3.1 – 2026-12-15
+
+### Widgets
+- **Today** is now one row high by default (2 × 1): time today on the left, times blocked and
+  the status on the right. Made taller, it shows the lines one below the other as before.
+
+### Fixes
+- **Widgets:** all three widgets could show "Time left" after Lares had refreshed them (store
+  version only – the optimizer merged the widgets; a restart fixed it until the next refresh).
+- **Home screen:** with some launchers (e.g. Motorola's), the app just closed kept counting on
+  the home screen until another app was opened. Lares now also recognizes the home screen from
+  the windows in front (Accessibility mode).
+
 ## 1.3.0 – 2026-12-15
 
 ### Usage stats (new)

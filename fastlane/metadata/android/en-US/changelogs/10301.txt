@@ -1,0 +1,4 @@
+• Widgets: fixed all three widgets showing "Time left"
+• Fixed home screen: with some launchers (e.g. Motorola's), the app just closed no longer keeps counting
+
+All changes: https://irgendwer008.github.io/Lares/changelog.html
